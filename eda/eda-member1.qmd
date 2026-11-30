@@ -91,6 +91,13 @@ joined_chrd_2025_small |>
   geom_smooth(method = "lm")
 
 ```
+
+```{r}
+model1 <- lm(Life.Expectancy ~ Physical.Inactivity.....Physically.Inactive, data = joined_chrd_2025_small)
+summary(model1)
+```
+
+
 # Analysis
 
 -  There is a very strong negative relationship between the life expectancy in a county and the percentage of people in that county who are physically inactive. I don't really find anything surprising in this graph. However, while the graph answers the research question, it cannot tell us anything about causation in this relationship, or about what other confounding variables might be at play. It also doesn't tell us anything about whether increased opportunities for exercise positively relate to life expectancy. A natural follow-up is to explore the relationship between life expectancy and access to exercise.
