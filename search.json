@@ -12,12 +12,34 @@
   {
     "objectID": "eda/eda-member1.html",
     "href": "eda/eda-member1.html",
-    "title": "Member 1 First Name & Last Name Initial",
+    "title": "Owen L. EDA",
     "section": "",
-    "text": "Your exploratory data analysis of the team datasets go here.",
+    "text": "Exploring Key Variables\nCode#Exploring distributions of values for key variables\n\nchrd_2025_additional |&gt;\n  filter(!is.na(County), County != \"\") |&gt;\n  ggplot(aes(x = Life.Expectancy)) +\n  geom_density(fill = \"pink\", alpha = 0.7) +\n  labs(x = \"County Life Expectancy\")\n\n\n\n\n\n\nCodechrd_2025_additional |&gt;\n   filter(!is.na(County), County != \"\") |&gt;\n  summarize(\n    min_life_exp  = min(Life.Expectancy, na.rm = TRUE),\n    mean_life_exp = mean(Life.Expectancy, na.rm = TRUE),\n    max_life_exp  = max(Life.Expectancy, na.rm = TRUE)\n  )\n\n  min_life_exp mean_life_exp max_life_exp\n1     53.98081      75.14372     94.21899\n\nCodechrd_2025_additional |&gt;\n  filter(!is.na(County), County != \"\") |&gt;\n  ggplot(aes(x = Physical.Inactivity.....Physically.Inactive)) +\n  geom_density(fill = \"red3\", alpha = 0.7) +\n  labs(x = \"% of County Pop. Physically Inactive\")\n\n\n\n\n\n\nCodechrd_2025_additional |&gt;\n   filter(!is.na(County), County != \"\") |&gt;\n  summarize(\n    min_phy_inactive  = min(Physical.Inactivity.....Physically.Inactive, na.rm = TRUE),\n    mean_phy_inactive = mean(Physical.Inactivity.....Physically.Inactive, na.rm = TRUE),\n    max_phy_inactive  = max(Physical.Inactivity.....Physically.Inactive, na.rm = TRUE)\n  )\n\n  min_phy_inactive mean_phy_inactive max_phy_inactive\n1             11.8          26.38225             47.3\n\nCodechrd_2025_select |&gt;\n  filter(!is.na(County), County != \"\") |&gt;\n  ggplot(aes(x = Access.to.Exercise.Opportunities.....With.Access.to.Exercise.Opportunities)) +\n  geom_density(fill = \"green4\", alpha = 0.7) +\n  labs(x = \"% of County Pop. with Access to Exercise Opportunities\")\n\n\n\n\n\n\nCodechrd_2025_select |&gt;\n   filter(!is.na(County), County != \"\") |&gt;\n  summarize(\n    min_excercise_access  = min(Access.to.Exercise.Opportunities.....With.Access.to.Exercise.Opportunities, na.rm = TRUE),\n    mean_excercise_access= mean(Access.to.Exercise.Opportunities.....With.Access.to.Exercise.Opportunities, na.rm = TRUE),\n    max_exercise_access = max(Access.to.Exercise.Opportunities.....With.Access.to.Exercise.Opportunities, na.rm = TRUE)\n  )\n\n  min_excercise_access mean_excercise_access max_exercise_access\n1                    0               62.0169                 100",
     "crumbs": [
       "EDA",
-      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Member 1 First Name & Last Name Initial</span>"
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Owen L. EDA</span>"
+    ]
+  },
+  {
+    "objectID": "eda/eda-member1.html#cleaning-and-joining-datasets",
+    "href": "eda/eda-member1.html#cleaning-and-joining-datasets",
+    "title": "Owen L. EDA",
+    "section": "Cleaning and Joining Datasets",
+    "text": "Cleaning and Joining Datasets\n\nCode#Cleaning and Joining Datasets \nchrd_2025_additional_small &lt;- chrd_2025_additional |&gt;\n  select(FIPS, State, County, Life.Expectancy, Life.Expectancy...95..CI...High, Life.Expectancy...95..CI...Low, Physical.Inactivity.....Physically.Inactive, Physical.Inactivity...95..CI...High, Physical.Inactivity...95..CI...Low)\n\nchrd_2025_select_small &lt;- chrd_2025_select |&gt;\n  select(FIPS, State, County, Access.to.Exercise.Opportunities.....With.Access.to.Exercise.Opportunities, Access.to.Exercise.Opportunities.....With.Access.to.Exercise.Opportunities, Premature.Death...Years.of.Potential.Life.Lost.Rate, Premature.Death...95..CI...High, Premature.Death...95..CI...Low)\n\njoined_chrd_2025_small &lt;- chrd_2025_additional_small |&gt;\n  full_join(chrd_2025_select_small)",
+    "crumbs": [
+      "EDA",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Owen L. EDA</span>"
+    ]
+  },
+  {
+    "objectID": "eda/eda-member1.html#question-how-does-a-countys-life-expectancy-relate-to-its-percentage-of-physically-inactive-individuals",
+    "href": "eda/eda-member1.html#question-how-does-a-countys-life-expectancy-relate-to-its-percentage-of-physically-inactive-individuals",
+    "title": "Owen L. EDA",
+    "section": "Question: How does a county’s life expectancy relate to its percentage of physically inactive individuals?",
+    "text": "Question: How does a county’s life expectancy relate to its percentage of physically inactive individuals?\n\nCode#Question: How does a county's life expectancy relate to its percentage of physically inactive individuals?\n\njoined_chrd_2025_small |&gt;\n  filter(!is.na(County)) |&gt;\n  ggplot(aes(x = Physical.Inactivity.....Physically.Inactive, y = Life.Expectancy)) +\n  geom_point(color = \"red3\", alpha = 0.2) +\n  labs(x = \"Est. % of County Pop. Physically Inactive\", y = \"Est. County Life Expectancy\") +\n  geom_smooth(method = \"lm\")\n\n\n\n\n\n\n\n\nCodemodel1 &lt;- lm(Life.Expectancy ~ Physical.Inactivity.....Physically.Inactive, data = joined_chrd_2025_small)\nsummary(model1)\n\n\nCall:\nlm(formula = Life.Expectancy ~ Physical.Inactivity.....Physically.Inactive, \n    data = joined_chrd_2025_small)\n\nResiduals:\n     Min       1Q   Median       3Q      Max \n-16.2400  -1.4500  -0.0758   1.4672  16.0303 \n\nCoefficients:\n                                             Estimate Std. Error t value\n(Intercept)                                 88.061332   0.237530  370.74\nPhysical.Inactivity.....Physically.Inactive -0.489235   0.008838  -55.36\n                                            Pr(&gt;|t|)    \n(Intercept)                                   &lt;2e-16 ***\nPhysical.Inactivity.....Physically.Inactive   &lt;2e-16 ***\n---\nSignif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1\n\nResidual standard error: 2.563 on 3109 degrees of freedom\n  (100 observations deleted due to missingness)\nMultiple R-squared:  0.4964,    Adjusted R-squared:  0.4962 \nF-statistic:  3065 on 1 and 3109 DF,  p-value: &lt; 2.2e-16",
+    "crumbs": [
+      "EDA",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Owen L. EDA</span>"
     ]
   },
   {
