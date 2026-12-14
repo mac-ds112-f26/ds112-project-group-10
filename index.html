@@ -376,7 +376,7 @@ cookieconsent.run({
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./wa/wa-member1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Member 1 First Name &amp; Last Name Initial</span></a>
+  <a href="./wa/wa-member1.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Owen L. Work Area</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -403,10 +403,19 @@ cookieconsent.run({
 <a href="#county-level-observations" id="toc-county-level-observations" class="nav-link active" data-scroll-target="#county-level-observations">3,159 county-level observations</a>
   <ul class="collapse">
 <li><a href="#exploring-distributions-of-key-variables-life-exp-physical-inactive-access-to-exercise" id="toc-exploring-distributions-of-key-variables-life-exp-physical-inactive-access-to-exercise" class="nav-link" data-scroll-target="#exploring-distributions-of-key-variables-life-exp-physical-inactive-access-to-exercise">Exploring Distributions of Key Variables (Life Exp, % Physical Inactive, Access to Exercise)</a></li>
-  <li><a href="#bivariate-scatterplots" id="toc-bivariate-scatterplots" class="nav-link" data-scroll-target="#bivariate-scatterplots">Bivariate Scatterplots</a></li>
-  <li><a href="#multivariate-scatterplots-faceted-by-county-type" id="toc-multivariate-scatterplots-faceted-by-county-type" class="nav-link" data-scroll-target="#multivariate-scatterplots-faceted-by-county-type">Multivariate Scatterplots (faceted by county type)</a></li>
   </ul>
 </li>
+  <li><a href="#physically-inactive-by-county" id="toc-physically-inactive-by-county" class="nav-link" data-scroll-target="#physically-inactive-by-county">% Physically Inactive by County</a></li>
+  <li>
+<a href="#acess-to-exercise-opportunities-by-county" id="toc-acess-to-exercise-opportunities-by-county" class="nav-link" data-scroll-target="#acess-to-exercise-opportunities-by-county">Acess to Exercise Opportunities by County</a>
+  <ul class="collapse">
+<li><a href="#bivariate-scatterplots" id="toc-bivariate-scatterplots" class="nav-link" data-scroll-target="#bivariate-scatterplots">Bivariate Scatterplots</a></li>
+  <li><a href="#faceted-by-county-type" id="toc-faceted-by-county-type" class="nav-link" data-scroll-target="#faceted-by-county-type">Faceted by County Type</a></li>
+  <li><a href="#bivariate-access-to-exercise-opportunities" id="toc-bivariate-access-to-exercise-opportunities" class="nav-link" data-scroll-target="#bivariate-access-to-exercise-opportunities">Bivariate Access to Exercise Opportunities</a></li>
+  <li><a href="#faceted-by-county-type-1" id="toc-faceted-by-county-type-1" class="nav-link" data-scroll-target="#faceted-by-county-type-1">Faceted by County Type</a></li>
+  </ul>
+</li>
+  <li><a href="#correlation-coefficients-physical-inactivity-and-exercise-opportunities-with-life-expectancy" id="toc-correlation-coefficients-physical-inactivity-and-exercise-opportunities-with-life-expectancy" class="nav-link" data-scroll-target="#correlation-coefficients-physical-inactivity-and-exercise-opportunities-with-life-expectancy">Correlation Coefficients: Physical Inactivity and Exercise Opportunities with Life Expectancy</a></li>
   </ul></nav>
     </div>
 <!-- main -->
@@ -428,7 +437,7 @@ cookieconsent.run({
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">Friday, December 11, 2026</p>
+      <p class="date">Monday, December 14, 2026</p>
     </div>
   </div>
   
@@ -437,144 +446,99 @@ cookieconsent.run({
   
 
 
-</header><div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1"></a><span class="co">#Loading two datasets into the environment</span></span>
-<span id="cb1-2"><a href="#cb1-2"></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb1-3"><a href="#cb1-3"></a>chrd_dataset <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"COMP112_data_story_full_dataset.csv"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-</div>
-<section id="county-level-observations" class="level1"><h1>3,159 county-level observations</h1>
+</header><section id="county-level-observations" class="level1"><h1>3,159 county-level observations</h1>
 <section id="exploring-distributions-of-key-variables-life-exp-physical-inactive-access-to-exercise" class="level2"><h2 class="anchored" data-anchor-id="exploring-distributions-of-key-variables-life-exp-physical-inactive-access-to-exercise">Exploring Distributions of Key Variables (Life Exp, % Physical Inactive, Access to Exercise)</h2>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1"></a>chrd_dataset <span class="sc">|&gt;</span></span>
-<span id="cb2-2"><a href="#cb2-2"></a>   <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(County), County <span class="sc">!=</span> <span class="st">""</span>) <span class="sc">|&gt;</span></span>
-<span id="cb2-3"><a href="#cb2-3"></a>  <span class="fu">summarize</span>(</span>
-<span id="cb2-4"><a href="#cb2-4"></a>    <span class="at">min_life_exp  =</span> <span class="fu">min</span>(Life.Expectancy, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb2-5"><a href="#cb2-5"></a>    <span class="at">mean_life_exp =</span> <span class="fu">mean</span>(Life.Expectancy, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb2-6"><a href="#cb2-6"></a>    <span class="at">max_life_exp  =</span> <span class="fu">max</span>(Life.Expectancy, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb2-7"><a href="#cb2-7"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div class="cell-output cell-output-stdout">
+<div class="cell-output cell-output-stdout">
 <pre><code>  min_life_exp mean_life_exp max_life_exp
 1     53.98081      75.14372     94.21899</code></pre>
 </div>
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1"></a>chrd_dataset <span class="sc">|&gt;</span></span>
-<span id="cb4-2"><a href="#cb4-2"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(County), County <span class="sc">!=</span> <span class="st">""</span>) <span class="sc">|&gt;</span></span>
-<span id="cb4-3"><a href="#cb4-3"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> Physical.Inactivity.....Physically.Inactive)) <span class="sc">+</span></span>
-<span id="cb4-4"><a href="#cb4-4"></a>  <span class="fu">geom_density</span>(<span class="at">fill =</span> <span class="st">"green4"</span>, <span class="at">alpha =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
-<span id="cb4-5"><a href="#cb4-5"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"% of County Pop. Physically Inactive"</span>, <span class="at">y =</span> <span class="st">"Density"</span>, <span class="at">title =</span> <span class="st">"Density Plot of % Physically Inactive by County"</span>, <span class="at">caption =</span> <span class="st">"12/11/26"</span>) <span class="sc">+</span></span>
-<span id="cb4-6"><a href="#cb4-6"></a><span class="fu">theme_gray</span>(<span class="at">base_family =</span> <span class="st">"times"</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div class="cell-output-display">
-<div>
-<figure class="figure"><p><img src="index_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
 </div>
-</div>
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1"></a>chrd_dataset <span class="sc">|&gt;</span></span>
-<span id="cb5-2"><a href="#cb5-2"></a>   <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(County), County <span class="sc">!=</span> <span class="st">""</span>) <span class="sc">|&gt;</span></span>
-<span id="cb5-3"><a href="#cb5-3"></a>  <span class="fu">summarize</span>(</span>
-<span id="cb5-4"><a href="#cb5-4"></a>    <span class="at">min_phy_inactive  =</span> <span class="fu">min</span>(Physical.Inactivity.....Physically.Inactive, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb5-5"><a href="#cb5-5"></a>    <span class="at">mean_phy_inactive =</span> <span class="fu">mean</span>(Physical.Inactivity.....Physically.Inactive, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb5-6"><a href="#cb5-6"></a>    <span class="at">max_phy_inactive  =</span> <span class="fu">max</span>(Physical.Inactivity.....Physically.Inactive, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb5-7"><a href="#cb5-7"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div class="cell-output cell-output-stdout">
-<pre><code>  min_phy_inactive mean_phy_inactive max_phy_inactive
-1             11.8          26.38225             47.3</code></pre>
-</div>
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1"></a>chrd_dataset <span class="sc">|&gt;</span></span>
-<span id="cb7-2"><a href="#cb7-2"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(County), County <span class="sc">!=</span> <span class="st">""</span>) <span class="sc">|&gt;</span></span>
-<span id="cb7-3"><a href="#cb7-3"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> Access.to.Exercise.Opportunities.....With.Access.to.Exercise.Opportunities)) <span class="sc">+</span></span>
-<span id="cb7-4"><a href="#cb7-4"></a>  <span class="fu">geom_density</span>(<span class="at">fill =</span> <span class="st">"red3"</span>, <span class="at">alpha =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
-<span id="cb7-5"><a href="#cb7-5"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"% of County Pop. with Access to Exercise Opportunities"</span>, <span class="at">y =</span> <span class="st">"Density"</span>, <span class="at">title =</span> <span class="st">"Density Plot of % with Access to Exercise Opportunities by County"</span>, <span class="at">caption =</span> <span class="st">"12/11/26"</span>) <span class="sc">+</span></span>
-<span id="cb7-6"><a href="#cb7-6"></a>   <span class="fu">theme_gray</span>(<span class="at">base_family =</span> <span class="st">"times"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div class="cell-output-display">
-<div>
-<figure class="figure"><p><img src="index_files/figure-html/unnamed-chunk-2-2.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1"></a>chrd_dataset <span class="sc">|&gt;</span></span>
-<span id="cb8-2"><a href="#cb8-2"></a>   <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(County), County <span class="sc">!=</span> <span class="st">""</span>) <span class="sc">|&gt;</span></span>
-<span id="cb8-3"><a href="#cb8-3"></a>  <span class="fu">summarize</span>(</span>
-<span id="cb8-4"><a href="#cb8-4"></a>    <span class="at">min_excercise_access  =</span> <span class="fu">min</span>(Access.to.Exercise.Opportunities.....With.Access.to.Exercise.Opportunities, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb8-5"><a href="#cb8-5"></a>    <span class="at">mean_excercise_access=</span> <span class="fu">mean</span>(Access.to.Exercise.Opportunities.....With.Access.to.Exercise.Opportunities, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb8-6"><a href="#cb8-6"></a>    <span class="at">max_exercise_access =</span> <span class="fu">max</span>(Access.to.Exercise.Opportunities.....With.Access.to.Exercise.Opportunities, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb8-7"><a href="#cb8-7"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div class="cell-output cell-output-stdout">
-<pre><code>  min_excercise_access mean_excercise_access max_exercise_access
-1                    0               62.0169                 100</code></pre>
-</div>
-</div>
-</section><section id="bivariate-scatterplots" class="level2"><h2 class="anchored" data-anchor-id="bivariate-scatterplots">Bivariate Scatterplots</h2>
+</section></section><section id="physically-inactive-by-county" class="level1"><h1>% Physically Inactive by County</h1>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1"></a><span class="co"># For % Physically Inactive</span></span>
-<span id="cb10-2"><a href="#cb10-2"></a></span>
-<span id="cb10-3"><a href="#cb10-3"></a>chrd_dataset <span class="sc">|&gt;</span></span>
-<span id="cb10-4"><a href="#cb10-4"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(County)) <span class="sc">|&gt;</span></span>
-<span id="cb10-5"><a href="#cb10-5"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> Physical.Inactivity.....Physically.Inactive, <span class="at">y =</span> Life.Expectancy)) <span class="sc">+</span></span>
-<span id="cb10-6"><a href="#cb10-6"></a>  <span class="fu">geom_point</span>(<span class="at">color =</span> <span class="st">"green4"</span>, <span class="at">alpha =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
-<span id="cb10-7"><a href="#cb10-7"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Est. % of County Pop. Physically Inactive"</span>, <span class="at">y =</span> <span class="st">"Est. County Life Expectancy"</span>, <span class="at">title =</span> <span class="st">"Relationship between Physical Inactivity and Estimated Life Expectancy, by County"</span>, <span class="at">caption =</span> <span class="st">"1211/26"</span>) <span class="sc">+</span></span>
-<span id="cb10-8"><a href="#cb10-8"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>) <span class="sc">+</span></span>
-<span id="cb10-9"><a href="#cb10-9"></a>   <span class="fu">theme_gray</span>(<span class="at">base_family =</span> <span class="st">"times"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div class="cell-output-display">
+<div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="index_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1"></a><span class="co"># For Access to Exercise Opportunities</span></span>
-<span id="cb11-2"><a href="#cb11-2"></a></span>
-<span id="cb11-3"><a href="#cb11-3"></a>chrd_dataset <span class="sc">|&gt;</span></span>
-<span id="cb11-4"><a href="#cb11-4"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(County)) <span class="sc">|&gt;</span></span>
-<span id="cb11-5"><a href="#cb11-5"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> Access.to.Exercise.Opportunities.....With.Access.to.Exercise.Opportunities, <span class="at">y =</span> Life.Expectancy)) <span class="sc">+</span></span>
-<span id="cb11-6"><a href="#cb11-6"></a>  <span class="fu">geom_point</span>(<span class="at">color =</span> <span class="st">"red3"</span>,<span class="at">alpha =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
-<span id="cb11-7"><a href="#cb11-7"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Est. % of County Pop. With Access to Exercise Opportunities"</span>, <span class="at">y =</span> <span class="st">"Est. County Life Expectancy"</span>, <span class="at">title =</span> <span class="st">"Relationship between Access to Exercise Opportunites and Estimated Life Expectancy, </span><span class="sc">\n</span><span class="st"> by County"</span>, <span class="at">caption =</span> <span class="st">"12/11/26"</span>) <span class="sc">+</span></span>
-<span id="cb11-8"><a href="#cb11-8"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>) <span class="sc">+</span></span>
-<span id="cb11-9"><a href="#cb11-9"></a>   <span class="fu">theme_gray</span>(<span class="at">base_family =</span> <span class="st">"times"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div class="cell-output-display">
-<div>
-<figure class="figure"><p><img src="index_files/figure-html/unnamed-chunk-3-2.png" class="img-fluid figure-img" width="672"></p>
-</figure>
+<div class="cell-output cell-output-stdout">
+<pre><code>  min_phy_inactive mean_phy_inactive max_phy_inactive
+1             11.8          26.38225             47.3</code></pre>
 </div>
 </div>
-</div>
-</section><section id="multivariate-scatterplots-faceted-by-county-type" class="level2"><h2 class="anchored" data-anchor-id="multivariate-scatterplots-faceted-by-county-type">Multivariate Scatterplots (faceted by county type)</h2>
+</section><section id="acess-to-exercise-opportunities-by-county" class="level1"><h1>Acess to Exercise Opportunities by County</h1>
 <div class="cell">
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1"></a><span class="co"># With % Physically Inactive</span></span>
-<span id="cb12-2"><a href="#cb12-2"></a>chrd_dataset <span class="sc">|&gt;</span></span>
-<span id="cb12-3"><a href="#cb12-3"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(Broad_County_Type)) <span class="sc">|&gt;</span></span>
-<span id="cb12-4"><a href="#cb12-4"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> Physical.Inactivity.....Physically.Inactive, <span class="at">y =</span> Life.Expectancy)) <span class="sc">+</span></span>
-<span id="cb12-5"><a href="#cb12-5"></a>  <span class="fu">geom_point</span>(<span class="at">color =</span> <span class="st">"green4"</span>,<span class="at">alpha =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
-<span id="cb12-6"><a href="#cb12-6"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Est. % Physically Inactive in County"</span>, <span class="at">y =</span> <span class="st">"Est. County Life Expectancy"</span>, <span class="at">title =</span> <span class="st">"Relationship Between Physical Inactivity and Life Expectancy, by County Type"</span>, <span class="at">caption =</span> <span class="st">"12/11/26"</span>) <span class="sc">+</span></span>
-<span id="cb12-7"><a href="#cb12-7"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>) <span class="sc">+</span></span>
-<span id="cb12-8"><a href="#cb12-8"></a>    <span class="fu">facet_wrap</span>(<span class="sc">~</span>Broad_County_Type) <span class="sc">+</span></span>
-<span id="cb12-9"><a href="#cb12-9"></a>  <span class="fu">theme_gray</span>(<span class="at">base_family =</span> <span class="st">"times"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div class="cell-output-display">
+<div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="index_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
-<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1"></a><span class="co"># With Access to Exercise</span></span>
-<span id="cb13-2"><a href="#cb13-2"></a>chrd_dataset <span class="sc">|&gt;</span></span>
-<span id="cb13-3"><a href="#cb13-3"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(Broad_County_Type)) <span class="sc">|&gt;</span></span>
-<span id="cb13-4"><a href="#cb13-4"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> Access.to.Exercise.Opportunities.....With.Access.to.Exercise.Opportunities, <span class="at">y =</span> Life.Expectancy)) <span class="sc">+</span></span>
-<span id="cb13-5"><a href="#cb13-5"></a>  <span class="fu">geom_point</span>(<span class="at">color =</span> <span class="st">"red3"</span>,<span class="at">alpha =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
-<span id="cb13-6"><a href="#cb13-6"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Est. % of County Pop. With Access to Exercise Opportunities"</span>, <span class="at">y =</span> <span class="st">"Est. County Life Expectancy"</span>, <span class="at">title =</span> <span class="st">"Relationship Between Exercise Opportunity and Life Expectancy, by County Type"</span>, <span class="at">caption =</span> <span class="st">"12/11/26"</span>) <span class="sc">+</span></span>
-<span id="cb13-7"><a href="#cb13-7"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>) <span class="sc">+</span></span>
-<span id="cb13-8"><a href="#cb13-8"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>Broad_County_Type) <span class="sc">+</span> </span>
-<span id="cb13-9"><a href="#cb13-9"></a> <span class="fu">theme_gray</span>(<span class="at">base_family =</span> <span class="st">"times"</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details><div class="cell-output-display">
+<div class="cell-output cell-output-stdout">
+<pre><code>  min_excercise_access mean_excercise_access max_exercise_access
+1                    0               62.0169                 100</code></pre>
+</div>
+</div>
+<section id="bivariate-scatterplots" class="level2"><h2 class="anchored" data-anchor-id="bivariate-scatterplots">Bivariate Scatterplots</h2>
+<div class="cell">
+<div class="cell-output-display">
 <div>
-<figure class="figure"><p><img src="index_files/figure-html/unnamed-chunk-4-2.png" class="img-fluid figure-img" width="672"></p>
+<figure class="figure"><p><img src="index_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
+</div>
+</div>
+</section><section id="faceted-by-county-type" class="level2"><h2 class="anchored" data-anchor-id="faceted-by-county-type">Faceted by County Type</h2>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="index_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section><section id="bivariate-access-to-exercise-opportunities" class="level2"><h2 class="anchored" data-anchor-id="bivariate-access-to-exercise-opportunities">Bivariate Access to Exercise Opportunities</h2>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="index_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section><section id="faceted-by-county-type-1" class="level2"><h2 class="anchored" data-anchor-id="faceted-by-county-type-1">Faceted by County Type</h2>
+<div class="cell">
+<details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1"></a><span class="co"># With Access to Exercise</span></span>
+<span id="cb4-2"><a href="#cb4-2"></a>chrd_dataset <span class="sc">|&gt;</span></span>
+<span id="cb4-3"><a href="#cb4-3"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(Broad_County_Type)) <span class="sc">|&gt;</span></span>
+<span id="cb4-4"><a href="#cb4-4"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> Access.to.Exercise.Opportunities.....With.Access.to.Exercise.Opportunities, <span class="at">y =</span> Life.Expectancy)) <span class="sc">+</span></span>
+<span id="cb4-5"><a href="#cb4-5"></a>  <span class="fu">geom_point</span>(<span class="at">color =</span> <span class="st">"red3"</span>,<span class="at">alpha =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
+<span id="cb4-6"><a href="#cb4-6"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Est. % of County Pop. With Access to Exercise Opportunities"</span>, <span class="at">y =</span> <span class="st">"Est. County Life Expectancy"</span>, <span class="at">title =</span> <span class="st">"Relationship Between Exercise Opportunity and Life Expectancy, by County Type"</span>, <span class="at">caption =</span> <span class="st">"12/11/26"</span>) <span class="sc">+</span></span>
+<span id="cb4-7"><a href="#cb4-7"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>) <span class="sc">+</span></span>
+<span id="cb4-8"><a href="#cb4-8"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>Broad_County_Type) <span class="sc">+</span> </span>
+<span id="cb4-9"><a href="#cb4-9"></a> <span class="fu">theme_bw</span>(<span class="at">base_family =</span> <span class="st">"times"</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="index_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section></section><section id="correlation-coefficients-physical-inactivity-and-exercise-opportunities-with-life-expectancy" class="level1"><h1>Correlation Coefficients: Physical Inactivity and Exercise Opportunities with Life Expectancy</h1>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] -0.7034216</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.3699701</code></pre>
 </div>
 </div>
 
 
 <!-- -->
 
-</section></section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
+</section></main><!-- /main --><script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
@@ -1050,108 +1014,125 @@ cookieconsent.run({
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14" data-shortcodes="false"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb14-1"><a href="#cb14-1"></a><span class="co">---</span></span>
-<span id="cb14-2"><a href="#cb14-2"></a><span class="an">title:</span><span class="co"> "Data Story: The Relationship Between Physical Activity &amp; Life Expectancy"</span></span>
-<span id="cb14-3"><a href="#cb14-3"></a><span class="an">author:</span><span class="co"> "Owen Lafferty, Connor Davison, &amp; Rubin Miller"</span></span>
-<span id="cb14-4"><a href="#cb14-4"></a><span class="co">---</span></span>
-<span id="cb14-5"><a href="#cb14-5"></a></span>
-<span id="cb14-8"><a href="#cb14-8"></a><span class="in">```{r}</span></span>
-<span id="cb14-9"><a href="#cb14-9"></a><span class="co">#Loading two datasets into the environment</span></span>
-<span id="cb14-10"><a href="#cb14-10"></a><span class="fu">library</span>(tidyverse)</span>
-<span id="cb14-11"><a href="#cb14-11"></a>chrd_dataset <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"COMP112_data_story_full_dataset.csv"</span>)</span>
-<span id="cb14-12"><a href="#cb14-12"></a><span class="in">```</span></span>
-<span id="cb14-13"><a href="#cb14-13"></a></span>
-<span id="cb14-14"><a href="#cb14-14"></a><span class="fu"># 3,159 county-level observations</span></span>
-<span id="cb14-15"><a href="#cb14-15"></a></span>
-<span id="cb14-16"><a href="#cb14-16"></a><span class="fu">## Exploring Distributions of Key Variables (Life Exp, % Physical Inactive, Access to Exercise)</span></span>
-<span id="cb14-19"><a href="#cb14-19"></a><span class="in">```{r}</span></span>
-<span id="cb14-20"><a href="#cb14-20"></a>chrd_dataset <span class="sc">|&gt;</span></span>
-<span id="cb14-21"><a href="#cb14-21"></a>   <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(County), County <span class="sc">!=</span> <span class="st">""</span>) <span class="sc">|&gt;</span></span>
-<span id="cb14-22"><a href="#cb14-22"></a>  <span class="fu">summarize</span>(</span>
-<span id="cb14-23"><a href="#cb14-23"></a>    <span class="at">min_life_exp  =</span> <span class="fu">min</span>(Life.Expectancy, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb14-24"><a href="#cb14-24"></a>    <span class="at">mean_life_exp =</span> <span class="fu">mean</span>(Life.Expectancy, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb14-25"><a href="#cb14-25"></a>    <span class="at">max_life_exp  =</span> <span class="fu">max</span>(Life.Expectancy, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb14-26"><a href="#cb14-26"></a>  )</span>
-<span id="cb14-27"><a href="#cb14-27"></a></span>
-<span id="cb14-28"><a href="#cb14-28"></a>chrd_dataset <span class="sc">|&gt;</span></span>
-<span id="cb14-29"><a href="#cb14-29"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(County), County <span class="sc">!=</span> <span class="st">""</span>) <span class="sc">|&gt;</span></span>
-<span id="cb14-30"><a href="#cb14-30"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> Physical.Inactivity.....Physically.Inactive)) <span class="sc">+</span></span>
-<span id="cb14-31"><a href="#cb14-31"></a>  <span class="fu">geom_density</span>(<span class="at">fill =</span> <span class="st">"green4"</span>, <span class="at">alpha =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
-<span id="cb14-32"><a href="#cb14-32"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"% of County Pop. Physically Inactive"</span>, <span class="at">y =</span> <span class="st">"Density"</span>, <span class="at">title =</span> <span class="st">"Density Plot of % Physically Inactive by County"</span>, <span class="at">caption =</span> <span class="st">"12/11/26"</span>) <span class="sc">+</span></span>
-<span id="cb14-33"><a href="#cb14-33"></a><span class="fu">theme_gray</span>(<span class="at">base_family =</span> <span class="st">"times"</span>) </span>
-<span id="cb14-34"><a href="#cb14-34"></a></span>
-<span id="cb14-35"><a href="#cb14-35"></a>chrd_dataset <span class="sc">|&gt;</span></span>
-<span id="cb14-36"><a href="#cb14-36"></a>   <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(County), County <span class="sc">!=</span> <span class="st">""</span>) <span class="sc">|&gt;</span></span>
-<span id="cb14-37"><a href="#cb14-37"></a>  <span class="fu">summarize</span>(</span>
-<span id="cb14-38"><a href="#cb14-38"></a>    <span class="at">min_phy_inactive  =</span> <span class="fu">min</span>(Physical.Inactivity.....Physically.Inactive, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb14-39"><a href="#cb14-39"></a>    <span class="at">mean_phy_inactive =</span> <span class="fu">mean</span>(Physical.Inactivity.....Physically.Inactive, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb14-40"><a href="#cb14-40"></a>    <span class="at">max_phy_inactive  =</span> <span class="fu">max</span>(Physical.Inactivity.....Physically.Inactive, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb14-41"><a href="#cb14-41"></a>  )</span>
-<span id="cb14-42"><a href="#cb14-42"></a></span>
-<span id="cb14-43"><a href="#cb14-43"></a>chrd_dataset <span class="sc">|&gt;</span></span>
-<span id="cb14-44"><a href="#cb14-44"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(County), County <span class="sc">!=</span> <span class="st">""</span>) <span class="sc">|&gt;</span></span>
-<span id="cb14-45"><a href="#cb14-45"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> Access.to.Exercise.Opportunities.....With.Access.to.Exercise.Opportunities)) <span class="sc">+</span></span>
-<span id="cb14-46"><a href="#cb14-46"></a>  <span class="fu">geom_density</span>(<span class="at">fill =</span> <span class="st">"red3"</span>, <span class="at">alpha =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
-<span id="cb14-47"><a href="#cb14-47"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"% of County Pop. with Access to Exercise Opportunities"</span>, <span class="at">y =</span> <span class="st">"Density"</span>, <span class="at">title =</span> <span class="st">"Density Plot of % with Access to Exercise Opportunities by County"</span>, <span class="at">caption =</span> <span class="st">"12/11/26"</span>) <span class="sc">+</span></span>
-<span id="cb14-48"><a href="#cb14-48"></a>   <span class="fu">theme_gray</span>(<span class="at">base_family =</span> <span class="st">"times"</span>)</span>
-<span id="cb14-49"><a href="#cb14-49"></a></span>
-<span id="cb14-50"><a href="#cb14-50"></a>chrd_dataset <span class="sc">|&gt;</span></span>
-<span id="cb14-51"><a href="#cb14-51"></a>   <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(County), County <span class="sc">!=</span> <span class="st">""</span>) <span class="sc">|&gt;</span></span>
-<span id="cb14-52"><a href="#cb14-52"></a>  <span class="fu">summarize</span>(</span>
-<span id="cb14-53"><a href="#cb14-53"></a>    <span class="at">min_excercise_access  =</span> <span class="fu">min</span>(Access.to.Exercise.Opportunities.....With.Access.to.Exercise.Opportunities, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb14-54"><a href="#cb14-54"></a>    <span class="at">mean_excercise_access=</span> <span class="fu">mean</span>(Access.to.Exercise.Opportunities.....With.Access.to.Exercise.Opportunities, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb14-55"><a href="#cb14-55"></a>    <span class="at">max_exercise_access =</span> <span class="fu">max</span>(Access.to.Exercise.Opportunities.....With.Access.to.Exercise.Opportunities, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb14-56"><a href="#cb14-56"></a>  )</span>
-<span id="cb14-57"><a href="#cb14-57"></a><span class="in">```</span></span>
-<span id="cb14-58"><a href="#cb14-58"></a></span>
-<span id="cb14-59"><a href="#cb14-59"></a></span>
-<span id="cb14-60"><a href="#cb14-60"></a><span class="fu">## Bivariate Scatterplots</span></span>
-<span id="cb14-63"><a href="#cb14-63"></a><span class="in">```{r}</span></span>
-<span id="cb14-64"><a href="#cb14-64"></a><span class="co"># For % Physically Inactive</span></span>
-<span id="cb14-65"><a href="#cb14-65"></a></span>
-<span id="cb14-66"><a href="#cb14-66"></a>chrd_dataset <span class="sc">|&gt;</span></span>
-<span id="cb14-67"><a href="#cb14-67"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(County)) <span class="sc">|&gt;</span></span>
-<span id="cb14-68"><a href="#cb14-68"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> Physical.Inactivity.....Physically.Inactive, <span class="at">y =</span> Life.Expectancy)) <span class="sc">+</span></span>
-<span id="cb14-69"><a href="#cb14-69"></a>  <span class="fu">geom_point</span>(<span class="at">color =</span> <span class="st">"green4"</span>, <span class="at">alpha =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
-<span id="cb14-70"><a href="#cb14-70"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Est. % of County Pop. Physically Inactive"</span>, <span class="at">y =</span> <span class="st">"Est. County Life Expectancy"</span>, <span class="at">title =</span> <span class="st">"Relationship between Physical Inactivity and Estimated Life Expectancy, by County"</span>, <span class="at">caption =</span> <span class="st">"1211/26"</span>) <span class="sc">+</span></span>
-<span id="cb14-71"><a href="#cb14-71"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>) <span class="sc">+</span></span>
-<span id="cb14-72"><a href="#cb14-72"></a>   <span class="fu">theme_gray</span>(<span class="at">base_family =</span> <span class="st">"times"</span>)</span>
-<span id="cb14-73"><a href="#cb14-73"></a></span>
-<span id="cb14-74"><a href="#cb14-74"></a><span class="co"># For Access to Exercise Opportunities</span></span>
-<span id="cb14-75"><a href="#cb14-75"></a></span>
-<span id="cb14-76"><a href="#cb14-76"></a>chrd_dataset <span class="sc">|&gt;</span></span>
-<span id="cb14-77"><a href="#cb14-77"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(County)) <span class="sc">|&gt;</span></span>
-<span id="cb14-78"><a href="#cb14-78"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> Access.to.Exercise.Opportunities.....With.Access.to.Exercise.Opportunities, <span class="at">y =</span> Life.Expectancy)) <span class="sc">+</span></span>
-<span id="cb14-79"><a href="#cb14-79"></a>  <span class="fu">geom_point</span>(<span class="at">color =</span> <span class="st">"red3"</span>,<span class="at">alpha =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
-<span id="cb14-80"><a href="#cb14-80"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Est. % of County Pop. With Access to Exercise Opportunities"</span>, <span class="at">y =</span> <span class="st">"Est. County Life Expectancy"</span>, <span class="at">title =</span> <span class="st">"Relationship between Access to Exercise Opportunites and Estimated Life Expectancy, </span><span class="sc">\n</span><span class="st"> by County"</span>, <span class="at">caption =</span> <span class="st">"12/11/26"</span>) <span class="sc">+</span></span>
-<span id="cb14-81"><a href="#cb14-81"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>) <span class="sc">+</span></span>
-<span id="cb14-82"><a href="#cb14-82"></a>   <span class="fu">theme_gray</span>(<span class="at">base_family =</span> <span class="st">"times"</span>)</span>
-<span id="cb14-83"><a href="#cb14-83"></a><span class="in">```</span></span>
-<span id="cb14-84"><a href="#cb14-84"></a></span>
-<span id="cb14-85"><a href="#cb14-85"></a></span>
-<span id="cb14-86"><a href="#cb14-86"></a><span class="fu">## Multivariate Scatterplots (faceted by county type)</span></span>
-<span id="cb14-89"><a href="#cb14-89"></a><span class="in">```{r}</span></span>
-<span id="cb14-90"><a href="#cb14-90"></a><span class="co"># With % Physically Inactive</span></span>
-<span id="cb14-91"><a href="#cb14-91"></a>chrd_dataset <span class="sc">|&gt;</span></span>
-<span id="cb14-92"><a href="#cb14-92"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(Broad_County_Type)) <span class="sc">|&gt;</span></span>
-<span id="cb14-93"><a href="#cb14-93"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> Physical.Inactivity.....Physically.Inactive, <span class="at">y =</span> Life.Expectancy)) <span class="sc">+</span></span>
-<span id="cb14-94"><a href="#cb14-94"></a>  <span class="fu">geom_point</span>(<span class="at">color =</span> <span class="st">"green4"</span>,<span class="at">alpha =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
-<span id="cb14-95"><a href="#cb14-95"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Est. % Physically Inactive in County"</span>, <span class="at">y =</span> <span class="st">"Est. County Life Expectancy"</span>, <span class="at">title =</span> <span class="st">"Relationship Between Physical Inactivity and Life Expectancy, by County Type"</span>, <span class="at">caption =</span> <span class="st">"12/11/26"</span>) <span class="sc">+</span></span>
-<span id="cb14-96"><a href="#cb14-96"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>) <span class="sc">+</span></span>
-<span id="cb14-97"><a href="#cb14-97"></a>    <span class="fu">facet_wrap</span>(<span class="sc">~</span>Broad_County_Type) <span class="sc">+</span></span>
-<span id="cb14-98"><a href="#cb14-98"></a>  <span class="fu">theme_gray</span>(<span class="at">base_family =</span> <span class="st">"times"</span>)</span>
-<span id="cb14-99"><a href="#cb14-99"></a>  </span>
-<span id="cb14-100"><a href="#cb14-100"></a></span>
-<span id="cb14-101"><a href="#cb14-101"></a><span class="co"># With Access to Exercise</span></span>
-<span id="cb14-102"><a href="#cb14-102"></a>chrd_dataset <span class="sc">|&gt;</span></span>
-<span id="cb14-103"><a href="#cb14-103"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(Broad_County_Type)) <span class="sc">|&gt;</span></span>
-<span id="cb14-104"><a href="#cb14-104"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> Access.to.Exercise.Opportunities.....With.Access.to.Exercise.Opportunities, <span class="at">y =</span> Life.Expectancy)) <span class="sc">+</span></span>
-<span id="cb14-105"><a href="#cb14-105"></a>  <span class="fu">geom_point</span>(<span class="at">color =</span> <span class="st">"red3"</span>,<span class="at">alpha =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
-<span id="cb14-106"><a href="#cb14-106"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Est. % of County Pop. With Access to Exercise Opportunities"</span>, <span class="at">y =</span> <span class="st">"Est. County Life Expectancy"</span>, <span class="at">title =</span> <span class="st">"Relationship Between Exercise Opportunity and Life Expectancy, by County Type"</span>, <span class="at">caption =</span> <span class="st">"12/11/26"</span>) <span class="sc">+</span></span>
-<span id="cb14-107"><a href="#cb14-107"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>) <span class="sc">+</span></span>
-<span id="cb14-108"><a href="#cb14-108"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>Broad_County_Type) <span class="sc">+</span> </span>
-<span id="cb14-109"><a href="#cb14-109"></a> <span class="fu">theme_gray</span>(<span class="at">base_family =</span> <span class="st">"times"</span>) </span>
-<span id="cb14-110"><a href="#cb14-110"></a><span class="in">```</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" data-shortcodes="false"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb7-1"><a href="#cb7-1"></a><span class="co">---</span></span>
+<span id="cb7-2"><a href="#cb7-2"></a><span class="an">title:</span><span class="co"> "Data Story: The Relationship Between Physical Activity &amp; Life Expectancy"</span></span>
+<span id="cb7-3"><a href="#cb7-3"></a><span class="an">author:</span><span class="co"> "Owen Lafferty, Connor Davison, &amp; Rubin Miller"</span></span>
+<span id="cb7-4"><a href="#cb7-4"></a><span class="co">---</span></span>
+<span id="cb7-5"><a href="#cb7-5"></a></span>
+<span id="cb7-6"><a href="#cb7-6"></a><span class="in">```{r, echo = FALSE}</span></span>
+<span id="cb7-7"><a href="#cb7-7"></a><span class="co">#Loading two datasets into the environment</span></span>
+<span id="cb7-8"><a href="#cb7-8"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb7-9"><a href="#cb7-9"></a>chrd_dataset <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"COMP112_data_story_full_dataset.csv"</span>)</span>
+<span id="cb7-10"><a href="#cb7-10"></a><span class="in">```</span></span>
+<span id="cb7-11"><a href="#cb7-11"></a></span>
+<span id="cb7-12"><a href="#cb7-12"></a><span class="fu"># 3,159 county-level observations</span></span>
+<span id="cb7-13"><a href="#cb7-13"></a></span>
+<span id="cb7-14"><a href="#cb7-14"></a><span class="fu">## Exploring Distributions of Key Variables (Life Exp, % Physical Inactive, Access to Exercise)</span></span>
+<span id="cb7-15"><a href="#cb7-15"></a><span class="in">```{r, echo = FALSE}</span></span>
+<span id="cb7-16"><a href="#cb7-16"></a>chrd_dataset <span class="sc">|&gt;</span></span>
+<span id="cb7-17"><a href="#cb7-17"></a>   <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(County), County <span class="sc">!=</span> <span class="st">""</span>) <span class="sc">|&gt;</span></span>
+<span id="cb7-18"><a href="#cb7-18"></a>  <span class="fu">summarize</span>(</span>
+<span id="cb7-19"><a href="#cb7-19"></a>    <span class="at">min_life_exp  =</span> <span class="fu">min</span>(Life.Expectancy, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb7-20"><a href="#cb7-20"></a>    <span class="at">mean_life_exp =</span> <span class="fu">mean</span>(Life.Expectancy, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb7-21"><a href="#cb7-21"></a>    <span class="at">max_life_exp  =</span> <span class="fu">max</span>(Life.Expectancy, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb7-22"><a href="#cb7-22"></a>  )</span>
+<span id="cb7-23"><a href="#cb7-23"></a><span class="in">```</span></span>
+<span id="cb7-24"><a href="#cb7-24"></a></span>
+<span id="cb7-25"><a href="#cb7-25"></a><span class="fu"># % Physically Inactive by County</span></span>
+<span id="cb7-26"><a href="#cb7-26"></a><span class="in">```{r, echo = FALSE}</span></span>
+<span id="cb7-27"><a href="#cb7-27"></a>chrd_dataset <span class="sc">|&gt;</span></span>
+<span id="cb7-28"><a href="#cb7-28"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(County), County <span class="sc">!=</span> <span class="st">""</span>) <span class="sc">|&gt;</span></span>
+<span id="cb7-29"><a href="#cb7-29"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> Physical.Inactivity.....Physically.Inactive)) <span class="sc">+</span></span>
+<span id="cb7-30"><a href="#cb7-30"></a>  <span class="fu">geom_density</span>(<span class="at">fill =</span> <span class="st">"green4"</span>, <span class="at">alpha =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
+<span id="cb7-31"><a href="#cb7-31"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"% of County Pop. Physically Inactive"</span>, <span class="at">y =</span> <span class="st">"Density"</span>, <span class="at">title =</span> <span class="st">"Density Plot of % Physically Inactive by County"</span>, <span class="at">caption =</span> <span class="st">"12/11/26"</span>) <span class="sc">+</span></span>
+<span id="cb7-32"><a href="#cb7-32"></a><span class="fu">theme_bw</span>(<span class="at">base_family =</span> <span class="st">"times"</span>) </span>
+<span id="cb7-33"><a href="#cb7-33"></a></span>
+<span id="cb7-34"><a href="#cb7-34"></a>chrd_dataset <span class="sc">|&gt;</span></span>
+<span id="cb7-35"><a href="#cb7-35"></a>   <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(County), County <span class="sc">!=</span> <span class="st">""</span>) <span class="sc">|&gt;</span></span>
+<span id="cb7-36"><a href="#cb7-36"></a>  <span class="fu">summarize</span>(</span>
+<span id="cb7-37"><a href="#cb7-37"></a>    <span class="at">min_phy_inactive  =</span> <span class="fu">min</span>(Physical.Inactivity.....Physically.Inactive, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb7-38"><a href="#cb7-38"></a>    <span class="at">mean_phy_inactive =</span> <span class="fu">mean</span>(Physical.Inactivity.....Physically.Inactive, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb7-39"><a href="#cb7-39"></a>    <span class="at">max_phy_inactive  =</span> <span class="fu">max</span>(Physical.Inactivity.....Physically.Inactive, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb7-40"><a href="#cb7-40"></a>  )</span>
+<span id="cb7-41"><a href="#cb7-41"></a><span class="in">```</span></span>
+<span id="cb7-42"><a href="#cb7-42"></a></span>
+<span id="cb7-43"><a href="#cb7-43"></a><span class="fu"># Acess to Exercise Opportunities by County</span></span>
+<span id="cb7-44"><a href="#cb7-44"></a><span class="in">```{r, echo = FALSE}</span></span>
+<span id="cb7-45"><a href="#cb7-45"></a></span>
+<span id="cb7-46"><a href="#cb7-46"></a>chrd_dataset <span class="sc">|&gt;</span></span>
+<span id="cb7-47"><a href="#cb7-47"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(County), County <span class="sc">!=</span> <span class="st">""</span>) <span class="sc">|&gt;</span></span>
+<span id="cb7-48"><a href="#cb7-48"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> Access.to.Exercise.Opportunities.....With.Access.to.Exercise.Opportunities)) <span class="sc">+</span></span>
+<span id="cb7-49"><a href="#cb7-49"></a>  <span class="fu">geom_density</span>(<span class="at">fill =</span> <span class="st">"red3"</span>, <span class="at">alpha =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
+<span id="cb7-50"><a href="#cb7-50"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"% of County Pop. with Access to Exercise Opportunities"</span>, <span class="at">y =</span> <span class="st">"Density"</span>, <span class="at">title =</span> <span class="st">"Density Plot of % with Access to Exercise Opportunities by County"</span>, <span class="at">caption =</span> <span class="st">"12/11/26"</span>) <span class="sc">+</span></span>
+<span id="cb7-51"><a href="#cb7-51"></a>   <span class="fu">theme_bw</span>(<span class="at">base_family =</span> <span class="st">"times"</span>)</span>
+<span id="cb7-52"><a href="#cb7-52"></a></span>
+<span id="cb7-53"><a href="#cb7-53"></a>chrd_dataset <span class="sc">|&gt;</span></span>
+<span id="cb7-54"><a href="#cb7-54"></a>   <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(County), County <span class="sc">!=</span> <span class="st">""</span>) <span class="sc">|&gt;</span></span>
+<span id="cb7-55"><a href="#cb7-55"></a>  <span class="fu">summarize</span>(</span>
+<span id="cb7-56"><a href="#cb7-56"></a>    <span class="at">min_excercise_access  =</span> <span class="fu">min</span>(Access.to.Exercise.Opportunities.....With.Access.to.Exercise.Opportunities, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb7-57"><a href="#cb7-57"></a>    <span class="at">mean_excercise_access=</span> <span class="fu">mean</span>(Access.to.Exercise.Opportunities.....With.Access.to.Exercise.Opportunities, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb7-58"><a href="#cb7-58"></a>    <span class="at">max_exercise_access =</span> <span class="fu">max</span>(Access.to.Exercise.Opportunities.....With.Access.to.Exercise.Opportunities, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb7-59"><a href="#cb7-59"></a>  )</span>
+<span id="cb7-60"><a href="#cb7-60"></a><span class="in">```</span></span>
+<span id="cb7-61"><a href="#cb7-61"></a></span>
+<span id="cb7-62"><a href="#cb7-62"></a></span>
+<span id="cb7-63"><a href="#cb7-63"></a><span class="fu">## Bivariate Scatterplots</span></span>
+<span id="cb7-64"><a href="#cb7-64"></a><span class="in">```{r, echo = FALSE}</span></span>
+<span id="cb7-65"><a href="#cb7-65"></a><span class="co"># For % Physically Inactive</span></span>
+<span id="cb7-66"><a href="#cb7-66"></a></span>
+<span id="cb7-67"><a href="#cb7-67"></a>chrd_dataset <span class="sc">|&gt;</span></span>
+<span id="cb7-68"><a href="#cb7-68"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(County)) <span class="sc">|&gt;</span></span>
+<span id="cb7-69"><a href="#cb7-69"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> Physical.Inactivity.....Physically.Inactive, <span class="at">y =</span> Life.Expectancy)) <span class="sc">+</span></span>
+<span id="cb7-70"><a href="#cb7-70"></a>  <span class="fu">geom_point</span>(<span class="at">color =</span> <span class="st">"green4"</span>, <span class="at">alpha =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
+<span id="cb7-71"><a href="#cb7-71"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Est. % of County Pop. Physically Inactive"</span>, <span class="at">y =</span> <span class="st">"Est. County Life Expectancy"</span>, <span class="at">title =</span> <span class="st">"Relationship between Physical Inactivity and Estimated Life Expectancy, by County"</span>, <span class="at">caption =</span> <span class="st">"1211/26"</span>) <span class="sc">+</span></span>
+<span id="cb7-72"><a href="#cb7-72"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>) <span class="sc">+</span></span>
+<span id="cb7-73"><a href="#cb7-73"></a>   <span class="fu">theme_bw</span>(<span class="at">base_family =</span> <span class="st">"times"</span>)</span>
+<span id="cb7-74"><a href="#cb7-74"></a></span>
+<span id="cb7-75"><a href="#cb7-75"></a><span class="co"># For Access to Exercise Opportunities</span></span>
+<span id="cb7-76"><a href="#cb7-76"></a><span class="in">```</span></span>
+<span id="cb7-77"><a href="#cb7-77"></a></span>
+<span id="cb7-78"><a href="#cb7-78"></a><span class="fu">## Faceted by County Type</span></span>
+<span id="cb7-79"><a href="#cb7-79"></a><span class="in">```{r, echo = FALSE}</span></span>
+<span id="cb7-80"><a href="#cb7-80"></a><span class="co"># With % Physically Inactive</span></span>
+<span id="cb7-81"><a href="#cb7-81"></a>chrd_dataset <span class="sc">|&gt;</span></span>
+<span id="cb7-82"><a href="#cb7-82"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(Broad_County_Type)) <span class="sc">|&gt;</span></span>
+<span id="cb7-83"><a href="#cb7-83"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> Physical.Inactivity.....Physically.Inactive, <span class="at">y =</span> Life.Expectancy)) <span class="sc">+</span></span>
+<span id="cb7-84"><a href="#cb7-84"></a>  <span class="fu">geom_point</span>(<span class="at">color =</span> <span class="st">"green4"</span>,<span class="at">alpha =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
+<span id="cb7-85"><a href="#cb7-85"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Est. % Physically Inactive in County"</span>, <span class="at">y =</span> <span class="st">"Est. County Life Expectancy"</span>, <span class="at">title =</span> <span class="st">"Relationship Between Physical Inactivity and Life Expectancy, by County Type"</span>, <span class="at">caption =</span> <span class="st">"12/11/26"</span>) <span class="sc">+</span></span>
+<span id="cb7-86"><a href="#cb7-86"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>) <span class="sc">+</span></span>
+<span id="cb7-87"><a href="#cb7-87"></a>    <span class="fu">facet_wrap</span>(<span class="sc">~</span>Broad_County_Type) <span class="sc">+</span></span>
+<span id="cb7-88"><a href="#cb7-88"></a>  <span class="fu">theme_bw</span>(<span class="at">base_family =</span> <span class="st">"times"</span>)</span>
+<span id="cb7-89"><a href="#cb7-89"></a><span class="in">```</span></span>
+<span id="cb7-90"><a href="#cb7-90"></a></span>
+<span id="cb7-91"><a href="#cb7-91"></a><span class="fu">## Bivariate Access to Exercise Opportunities</span></span>
+<span id="cb7-92"><a href="#cb7-92"></a><span class="in">```{r, echo = FALSE}</span></span>
+<span id="cb7-93"><a href="#cb7-93"></a>chrd_dataset <span class="sc">|&gt;</span></span>
+<span id="cb7-94"><a href="#cb7-94"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(County)) <span class="sc">|&gt;</span></span>
+<span id="cb7-95"><a href="#cb7-95"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> Access.to.Exercise.Opportunities.....With.Access.to.Exercise.Opportunities, <span class="at">y =</span> Life.Expectancy)) <span class="sc">+</span></span>
+<span id="cb7-96"><a href="#cb7-96"></a>  <span class="fu">geom_point</span>(<span class="at">color =</span> <span class="st">"red3"</span>,<span class="at">alpha =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
+<span id="cb7-97"><a href="#cb7-97"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Est. % of County Pop. With Access to Exercise Opportunities"</span>, <span class="at">y =</span> <span class="st">"Est. County Life Expectancy"</span>, <span class="at">title =</span> <span class="st">"Relationship between Access to Exercise Opportunites and Estimated Life Expectancy, </span><span class="sc">\n</span><span class="st"> by County"</span>, <span class="at">caption =</span> <span class="st">"12/11/26"</span>) <span class="sc">+</span></span>
+<span id="cb7-98"><a href="#cb7-98"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>) <span class="sc">+</span></span>
+<span id="cb7-99"><a href="#cb7-99"></a>   <span class="fu">theme_bw</span>(<span class="at">base_family =</span> <span class="st">"times"</span>)</span>
+<span id="cb7-100"><a href="#cb7-100"></a><span class="in">```</span></span>
+<span id="cb7-101"><a href="#cb7-101"></a></span>
+<span id="cb7-102"><a href="#cb7-102"></a><span class="fu">## Faceted by County Type</span></span>
+<span id="cb7-105"><a href="#cb7-105"></a><span class="in">```{r}</span></span>
+<span id="cb7-106"><a href="#cb7-106"></a><span class="co"># With Access to Exercise</span></span>
+<span id="cb7-107"><a href="#cb7-107"></a>chrd_dataset <span class="sc">|&gt;</span></span>
+<span id="cb7-108"><a href="#cb7-108"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(Broad_County_Type)) <span class="sc">|&gt;</span></span>
+<span id="cb7-109"><a href="#cb7-109"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> Access.to.Exercise.Opportunities.....With.Access.to.Exercise.Opportunities, <span class="at">y =</span> Life.Expectancy)) <span class="sc">+</span></span>
+<span id="cb7-110"><a href="#cb7-110"></a>  <span class="fu">geom_point</span>(<span class="at">color =</span> <span class="st">"red3"</span>,<span class="at">alpha =</span> <span class="fl">0.2</span>) <span class="sc">+</span></span>
+<span id="cb7-111"><a href="#cb7-111"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Est. % of County Pop. With Access to Exercise Opportunities"</span>, <span class="at">y =</span> <span class="st">"Est. County Life Expectancy"</span>, <span class="at">title =</span> <span class="st">"Relationship Between Exercise Opportunity and Life Expectancy, by County Type"</span>, <span class="at">caption =</span> <span class="st">"12/11/26"</span>) <span class="sc">+</span></span>
+<span id="cb7-112"><a href="#cb7-112"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>) <span class="sc">+</span></span>
+<span id="cb7-113"><a href="#cb7-113"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>Broad_County_Type) <span class="sc">+</span> </span>
+<span id="cb7-114"><a href="#cb7-114"></a> <span class="fu">theme_bw</span>(<span class="at">base_family =</span> <span class="st">"times"</span>) </span>
+<span id="cb7-115"><a href="#cb7-115"></a><span class="in">```</span></span>
+<span id="cb7-116"><a href="#cb7-116"></a><span class="fu"># Correlation Coefficients: Physical Inactivity and Exercise Opportunities with Life Expectancy</span></span>
+<span id="cb7-117"><a href="#cb7-117"></a><span class="in">```{r, echo = FALSE}</span></span>
+<span id="cb7-118"><a href="#cb7-118"></a><span class="fu">cor</span>(chrd_dataset<span class="sc">$</span>Physical.Inactivity.....Physically.Inactive, chrd_dataset<span class="sc">$</span>Life.Expectancy, <span class="at">use =</span> <span class="st">"complete.obs"</span>)</span>
+<span id="cb7-119"><a href="#cb7-119"></a></span>
+<span id="cb7-120"><a href="#cb7-120"></a><span class="fu">cor</span>(chrd_dataset<span class="sc">$</span>Access.to.Exercise.Opportunities.....With.Access.to.Exercise.Opportunities, chrd_dataset<span class="sc">$</span>Life.Expectancy, <span class="at">use =</span> <span class="st">"complete.obs"</span>)</span>
+<span id="cb7-121"><a href="#cb7-121"></a><span class="in">```</span></span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

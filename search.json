@@ -14,7 +14,7 @@
     "href": "index.html#exploring-distributions-of-key-variables-life-exp-physical-inactive-access-to-exercise",
     "title": "How Athletic Activity Affects Life Expectancy",
     "section": "Exploring Distributions of Key Variables (Life Exp, % Physical Inactive, Access to Exercise)",
-    "text": "Exploring Distributions of Key Variables (Life Exp, % Physical Inactive, Access to Exercise)\n\nCodechrd_dataset |&gt;\n   filter(!is.na(County), County != \"\") |&gt;\n  summarize(\n    min_life_exp  = min(Life.Expectancy, na.rm = TRUE),\n    mean_life_exp = mean(Life.Expectancy, na.rm = TRUE),\n    max_life_exp  = max(Life.Expectancy, na.rm = TRUE)\n  )\n\n  min_life_exp mean_life_exp max_life_exp\n1     53.98081      75.14372     94.21899\n\nCodechrd_dataset |&gt;\n  filter(!is.na(County), County != \"\") |&gt;\n  ggplot(aes(x = Physical.Inactivity.....Physically.Inactive)) +\n  geom_density(fill = \"green4\", alpha = 0.7) +\n  labs(x = \"% of County Pop. Physically Inactive\", y = \"Density\", title = \"Density Plot of % Physically Inactive by County\", caption = \"12/11/26\") +\ntheme_gray(base_family = \"times\") \n\n\n\n\n\n\nCodechrd_dataset |&gt;\n   filter(!is.na(County), County != \"\") |&gt;\n  summarize(\n    min_phy_inactive  = min(Physical.Inactivity.....Physically.Inactive, na.rm = TRUE),\n    mean_phy_inactive = mean(Physical.Inactivity.....Physically.Inactive, na.rm = TRUE),\n    max_phy_inactive  = max(Physical.Inactivity.....Physically.Inactive, na.rm = TRUE)\n  )\n\n  min_phy_inactive mean_phy_inactive max_phy_inactive\n1             11.8          26.38225             47.3\n\nCodechrd_dataset |&gt;\n  filter(!is.na(County), County != \"\") |&gt;\n  ggplot(aes(x = Access.to.Exercise.Opportunities.....With.Access.to.Exercise.Opportunities)) +\n  geom_density(fill = \"red3\", alpha = 0.7) +\n  labs(x = \"% of County Pop. with Access to Exercise Opportunities\", y = \"Density\", title = \"Density Plot of % with Access to Exercise Opportunities by County\", caption = \"12/11/26\") +\n   theme_gray(base_family = \"times\")\n\n\n\n\n\n\nCodechrd_dataset |&gt;\n   filter(!is.na(County), County != \"\") |&gt;\n  summarize(\n    min_excercise_access  = min(Access.to.Exercise.Opportunities.....With.Access.to.Exercise.Opportunities, na.rm = TRUE),\n    mean_excercise_access= mean(Access.to.Exercise.Opportunities.....With.Access.to.Exercise.Opportunities, na.rm = TRUE),\n    max_exercise_access = max(Access.to.Exercise.Opportunities.....With.Access.to.Exercise.Opportunities, na.rm = TRUE)\n  )\n\n  min_excercise_access mean_excercise_access max_exercise_access\n1                    0               62.0169                 100",
+    "text": "Exploring Distributions of Key Variables (Life Exp, % Physical Inactive, Access to Exercise)\n\n\n  min_life_exp mean_life_exp max_life_exp\n1     53.98081      75.14372     94.21899",
     "crumbs": [
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>Data Story: The Relationship Between Physical Activity & Life Expectancy</span>"
     ]
@@ -24,17 +24,37 @@
     "href": "index.html#bivariate-scatterplots",
     "title": "How Athletic Activity Affects Life Expectancy",
     "section": "Bivariate Scatterplots",
-    "text": "Bivariate Scatterplots\n\nCode# For % Physically Inactive\n\nchrd_dataset |&gt;\n  filter(!is.na(County)) |&gt;\n  ggplot(aes(x = Physical.Inactivity.....Physically.Inactive, y = Life.Expectancy)) +\n  geom_point(color = \"green4\", alpha = 0.2) +\n  labs(x = \"Est. % of County Pop. Physically Inactive\", y = \"Est. County Life Expectancy\", title = \"Relationship between Physical Inactivity and Estimated Life Expectancy, by County\", caption = \"1211/26\") +\n  geom_smooth(method = \"lm\") +\n   theme_gray(base_family = \"times\")\n\n\n\n\n\n\nCode# For Access to Exercise Opportunities\n\nchrd_dataset |&gt;\n  filter(!is.na(County)) |&gt;\n  ggplot(aes(x = Access.to.Exercise.Opportunities.....With.Access.to.Exercise.Opportunities, y = Life.Expectancy)) +\n  geom_point(color = \"red3\",alpha = 0.2) +\n  labs(x = \"Est. % of County Pop. With Access to Exercise Opportunities\", y = \"Est. County Life Expectancy\", title = \"Relationship between Access to Exercise Opportunites and Estimated Life Expectancy, \\n by County\", caption = \"12/11/26\") +\n  geom_smooth(method = \"lm\") +\n   theme_gray(base_family = \"times\")",
+    "text": "Bivariate Scatterplots",
     "crumbs": [
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>Data Story: The Relationship Between Physical Activity & Life Expectancy</span>"
     ]
   },
   {
-    "objectID": "index.html#multivariate-scatterplots-faceted-by-county-type",
-    "href": "index.html#multivariate-scatterplots-faceted-by-county-type",
+    "objectID": "index.html#faceted-by-county-type",
+    "href": "index.html#faceted-by-county-type",
     "title": "How Athletic Activity Affects Life Expectancy",
-    "section": "Multivariate Scatterplots (faceted by county type)",
-    "text": "Multivariate Scatterplots (faceted by county type)\n\nCode# With % Physically Inactive\nchrd_dataset |&gt;\n  filter(!is.na(Broad_County_Type)) |&gt;\n  ggplot(aes(x = Physical.Inactivity.....Physically.Inactive, y = Life.Expectancy)) +\n  geom_point(color = \"green4\",alpha = 0.2) +\n  labs(x = \"Est. % Physically Inactive in County\", y = \"Est. County Life Expectancy\", title = \"Relationship Between Physical Inactivity and Life Expectancy, by County Type\", caption = \"12/11/26\") +\n  geom_smooth(method = \"lm\") +\n    facet_wrap(~Broad_County_Type) +\n  theme_gray(base_family = \"times\")\n\n\n\n\n\n\nCode# With Access to Exercise\nchrd_dataset |&gt;\n  filter(!is.na(Broad_County_Type)) |&gt;\n  ggplot(aes(x = Access.to.Exercise.Opportunities.....With.Access.to.Exercise.Opportunities, y = Life.Expectancy)) +\n  geom_point(color = \"red3\",alpha = 0.2) +\n  labs(x = \"Est. % of County Pop. With Access to Exercise Opportunities\", y = \"Est. County Life Expectancy\", title = \"Relationship Between Exercise Opportunity and Life Expectancy, by County Type\", caption = \"12/11/26\") +\n  geom_smooth(method = \"lm\") +\n  facet_wrap(~Broad_County_Type) + \n theme_gray(base_family = \"times\")",
+    "section": "Faceted by County Type",
+    "text": "Faceted by County Type",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Data Story: The Relationship Between Physical Activity & Life Expectancy</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#bivariate-access-to-exercise-opportunities",
+    "href": "index.html#bivariate-access-to-exercise-opportunities",
+    "title": "How Athletic Activity Affects Life Expectancy",
+    "section": "Bivariate Access to Exercise Opportunities",
+    "text": "Bivariate Access to Exercise Opportunities",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Data Story: The Relationship Between Physical Activity & Life Expectancy</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#faceted-by-county-type-1",
+    "href": "index.html#faceted-by-county-type-1",
+    "title": "How Athletic Activity Affects Life Expectancy",
+    "section": "Faceted by County Type",
+    "text": "Faceted by County Type\n\nCode# With Access to Exercise\nchrd_dataset |&gt;\n  filter(!is.na(Broad_County_Type)) |&gt;\n  ggplot(aes(x = Access.to.Exercise.Opportunities.....With.Access.to.Exercise.Opportunities, y = Life.Expectancy)) +\n  geom_point(color = \"red3\",alpha = 0.2) +\n  labs(x = \"Est. % of County Pop. With Access to Exercise Opportunities\", y = \"Est. County Life Expectancy\", title = \"Relationship Between Exercise Opportunity and Life Expectancy, by County Type\", caption = \"12/11/26\") +\n  geom_smooth(method = \"lm\") +\n  facet_wrap(~Broad_County_Type) + \n theme_bw(base_family = \"times\")",
     "crumbs": [
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>Data Story: The Relationship Between Physical Activity & Life Expectancy</span>"
     ]
@@ -44,7 +64,7 @@
     "href": "eda/eda-member1.html",
     "title": "Owen L. EDA",
     "section": "",
-    "text": "Exploring Key Variables\nCode#Exploring distributions of values for key variables\n\nchrd_2025_additional |&gt;\n  filter(!is.na(County), County != \"\") |&gt;\n  ggplot(aes(x = Life.Expectancy)) +\n  geom_density(fill = \"pink\", alpha = 0.7) +\n  labs(x = \"County Life Expectancy\")\n\n\n\n\n\n\nCodechrd_2025_additional |&gt;\n   filter(!is.na(County), County != \"\") |&gt;\n  summarize(\n    min_life_exp  = min(Life.Expectancy, na.rm = TRUE),\n    mean_life_exp = mean(Life.Expectancy, na.rm = TRUE),\n    max_life_exp  = max(Life.Expectancy, na.rm = TRUE)\n  )\n\n  min_life_exp mean_life_exp max_life_exp\n1     53.98081      75.14372     94.21899\n\nCodechrd_2025_additional |&gt;\n  filter(!is.na(County), County != \"\") |&gt;\n  ggplot(aes(x = Physical.Inactivity.....Physically.Inactive)) +\n  geom_density(fill = \"green4\", alpha = 0.7) +\n  labs(x = \"% of County Pop. Physically Inactive\", y = \"Density\", title = \"Density Plot of % Physically Inactive by County\", caption = \"12/7/26. Data Source: 2025 County Heath Rankings, University of Wisconsin Population Health Institute\") +\ntheme_gray(base_family = \"times\") +\n  theme(plot.caption = element_text(hjust = 0.0)) +\n   theme(\n    plot.margin = margin(t = 20, r = 20, b = 20, l = 20)) + \n  theme(\n  plot.title = element_text(size = 12, face = \"bold\"),\n  plot.subtitle = element_text(size = 10)\n  )\n\n\n\n\n\n\nCodechrd_2025_additional |&gt;\n   filter(!is.na(County), County != \"\") |&gt;\n  summarize(\n    min_phy_inactive  = min(Physical.Inactivity.....Physically.Inactive, na.rm = TRUE),\n    mean_phy_inactive = mean(Physical.Inactivity.....Physically.Inactive, na.rm = TRUE),\n    max_phy_inactive  = max(Physical.Inactivity.....Physically.Inactive, na.rm = TRUE)\n  )\n\n  min_phy_inactive mean_phy_inactive max_phy_inactive\n1             11.8          26.38225             47.3\n\nCodechrd_2025_select |&gt;\n  filter(!is.na(County), County != \"\") |&gt;\n  ggplot(aes(x = Access.to.Exercise.Opportunities.....With.Access.to.Exercise.Opportunities)) +\n  geom_density(fill = \"red3\", alpha = 0.7) +\n  labs(x = \"% of County Pop. with Access to Exercise Opportunities\", y = \"Density\", title = \"Density Plot of % with Access to Exercise Opportunities by County\", caption = \"12/7/26. Data Source: 2025 County Heath Rankings, University of Wisconsin Population Health Institute\") +\n   theme_gray(base_family = \"times\") +\n  theme(plot.caption = element_text(hjust = 0.0)) +\n   theme(\n    plot.margin = margin(t = 20, r = 20, b = 20, l = 20)) + \n  theme(\n  plot.title = element_text(size = 12, face = \"bold\"),\n  plot.subtitle = element_text(size = 10)\n  )\n\n\n\n\n\n\nCodechrd_2025_select |&gt;\n   filter(!is.na(County), County != \"\") |&gt;\n  summarize(\n    min_excercise_access  = min(Access.to.Exercise.Opportunities.....With.Access.to.Exercise.Opportunities, na.rm = TRUE),\n    mean_excercise_access= mean(Access.to.Exercise.Opportunities.....With.Access.to.Exercise.Opportunities, na.rm = TRUE),\n    max_exercise_access = max(Access.to.Exercise.Opportunities.....With.Access.to.Exercise.Opportunities, na.rm = TRUE)\n  )\n\n  min_excercise_access mean_excercise_access max_exercise_access\n1                    0               62.0169                 100",
+    "text": "Exploring Key Variables\nCode#Exploring distributions of values for key variables\n\nchrd_2025_additional |&gt;\n  filter(!is.na(County), County != \"\") |&gt;\n  ggplot(aes(x = Life.Expectancy)) +\n  geom_density(fill = \"pink\", alpha = 0.7) +\n  labs(x = \"County Life Expectancy\")\n\n\n\n\n\n\nCodechrd_2025_additional |&gt;\n   filter(!is.na(County), County != \"\") |&gt;\n  summarize(\n    min_life_exp  = min(Life.Expectancy, na.rm = TRUE),\n    mean_life_exp = mean(Life.Expectancy, na.rm = TRUE),\n    max_life_exp  = max(Life.Expectancy, na.rm = TRUE)\n  )\n\n  min_life_exp mean_life_exp max_life_exp\n1     53.98081      75.14372     94.21899\n\nCodechrd_2025_additional |&gt;\n  filter(!is.na(County), County != \"\") |&gt;\n  ggplot(aes(x = Physical.Inactivity.....Physically.Inactive)) +\n  geom_density(fill = \"green4\", alpha = 0.7) +\n  labs(x = \"% of County Pop. Physically Inactive\", y = \"Density\", title = \"Density Plot of % Physically Inactive by County\", caption = \"12/7/26. Data Source: 2025 County Heath Rankings, University of Wisconsin Population Health Institute\") +\ntheme_gray(base_family = \"times\")\n\n\n\n\n\n\nCodechrd_2025_additional |&gt;\n   filter(!is.na(County), County != \"\") |&gt;\n  summarize(\n    min_phy_inactive  = min(Physical.Inactivity.....Physically.Inactive, na.rm = TRUE),\n    mean_phy_inactive = mean(Physical.Inactivity.....Physically.Inactive, na.rm = TRUE),\n    max_phy_inactive  = max(Physical.Inactivity.....Physically.Inactive, na.rm = TRUE)\n  )\n\n  min_phy_inactive mean_phy_inactive max_phy_inactive\n1             11.8          26.38225             47.3\n\nCodechrd_2025_select |&gt;\n  filter(!is.na(County), County != \"\") |&gt;\n  ggplot(aes(x = Access.to.Exercise.Opportunities.....With.Access.to.Exercise.Opportunities)) +\n  geom_density(fill = \"red3\", alpha = 0.7) +\n  labs(x = \"% of County Pop. with Access to Exercise Opportunities\", y = \"Density\", title = \"Density Plot of % with Access to Exercise Opportunities by County\", caption = \"12/7/26. Data Source: 2025 County Heath Rankings, University of Wisconsin Population Health Institute\") +\n   theme_gray(base_family = \"times\")\n\n\n\n\n\n\nCodechrd_2025_select |&gt;\n   filter(!is.na(County), County != \"\") |&gt;\n  summarize(\n    min_excercise_access  = min(Access.to.Exercise.Opportunities.....With.Access.to.Exercise.Opportunities, na.rm = TRUE),\n    mean_excercise_access= mean(Access.to.Exercise.Opportunities.....With.Access.to.Exercise.Opportunities, na.rm = TRUE),\n    max_exercise_access = max(Access.to.Exercise.Opportunities.....With.Access.to.Exercise.Opportunities, na.rm = TRUE)\n  )\n\n  min_excercise_access mean_excercise_access max_exercise_access\n1                    0               62.0169                 100",
     "crumbs": [
       "EDA",
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>Owen L. EDA</span>"
@@ -55,7 +75,7 @@
     "href": "eda/eda-member1.html#cleaning-and-joining-datasets",
     "title": "Owen L. EDA",
     "section": "Cleaning and Joining Datasets",
-    "text": "Cleaning and Joining Datasets\n\nCode#Cleaning and Joining Datasets \nchrd_2025_additional_small &lt;- chrd_2025_additional |&gt;\n  select(FIPS, State, County, Life.Expectancy, Life.Expectancy...95..CI...High, Life.Expectancy...95..CI...Low, Physical.Inactivity.....Physically.Inactive, Physical.Inactivity...95..CI...High, Physical.Inactivity...95..CI...Low)\n\nchrd_2025_select_small &lt;- chrd_2025_select |&gt;\n  select(FIPS, State, County, Access.to.Exercise.Opportunities.....With.Access.to.Exercise.Opportunities, Access.to.Exercise.Opportunities.....With.Access.to.Exercise.Opportunities, Premature.Death...Years.of.Potential.Life.Lost.Rate, Premature.Death...95..CI...High, Premature.Death...95..CI...Low)\n\njoined_chrd_2025_small &lt;- chrd_2025_additional_small |&gt;\n  full_join(chrd_2025_select_small)\n\n\n\n\nCodechrd_2025_additional |&gt;\n  filter(!is.na(County), County != \"\") |&gt;\n  ggplot(aes(x = Physical.Inactivity.....Physically.Inactive)) +\n  geom_density(fill = \"green4\", alpha = 0.7) +\n  labs(x = \"% of County Pop. Physically Inactive\", y = \"Density\", title = \"Distribution of Percentage Physically Inactive by County\", subtitle = \"The % Physically Inactive variable is slightly right-skewed, with a single peak centered around 25%\", caption = \"12/2/26. Created by Owen Lafferty, Connor Davison, & Rubin Miller. Source: 2025 County Heath Rankings, University of \\n Wisconsin Population Health Institute\") +\n  theme_gray(base_family = \"times\") +\n  theme(plot.caption = element_text(hjust = 0.0)) +\n   theme(\n    plot.margin = margin(t = 20, r = 20, b = 20, l = 20)) + \n  theme(\n  plot.title = element_text(size = 12, face = \"bold\"),\n  plot.subtitle = element_text(size = 10)\n  )",
+    "text": "Cleaning and Joining Datasets\n\nCode#Cleaning and Joining Datasets \nchrd_2025_additional_small &lt;- chrd_2025_additional |&gt;\n  select(FIPS, State, County, Life.Expectancy, Life.Expectancy...95..CI...High, Life.Expectancy...95..CI...Low, Physical.Inactivity.....Physically.Inactive, Physical.Inactivity...95..CI...High, Physical.Inactivity...95..CI...Low)\n\nchrd_2025_select_small &lt;- chrd_2025_select |&gt;\n  select(FIPS, State, County, Access.to.Exercise.Opportunities.....With.Access.to.Exercise.Opportunities, Access.to.Exercise.Opportunities.....With.Access.to.Exercise.Opportunities, Premature.Death...Years.of.Potential.Life.Lost.Rate, Premature.Death...95..CI...High, Premature.Death...95..CI...Low)\n\njoined_chrd_2025_small &lt;- chrd_2025_additional_small |&gt;\n  full_join(chrd_2025_select_small)",
     "crumbs": [
       "EDA",
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>Owen L. EDA</span>"
@@ -66,7 +86,7 @@
     "href": "eda/eda-member1.html#question-how-does-a-countys-life-expectancy-relate-to-its-percentage-of-physically-inactive-individuals",
     "title": "Owen L. EDA",
     "section": "Question: How does a county’s life expectancy relate to its percentage of physically inactive individuals?",
-    "text": "Question: How does a county’s life expectancy relate to its percentage of physically inactive individuals?\n\nCode#Question: How does a county's life expectancy relate to its percentage of physically inactive individuals?\n\njoined_chrd_2025_small |&gt;\n  filter(!is.na(County)) |&gt;\n  ggplot(aes(x = Physical.Inactivity.....Physically.Inactive, y = Life.Expectancy)) +\n  geom_point(color = \"green4\", alpha = 0.2) +\n  labs(x = \"Est. % of County Pop. Physically Inactive\", y = \"Est. County Life Expectancy\", title = \"Relationship between Physical Inactivity and Estimated Life Expectancy, by County\", caption = \"12/7/26. Source: Data Source: 2025 County Heath Rankings, University of Wisconsin Population Health Institute\") +\n  geom_smooth(method = \"lm\") +\n   theme_gray(base_family = \"times\") +\n  theme(plot.caption = element_text(hjust = 0.0)) +\n   theme(\n    plot.margin = margin(t = 20, r = 20, b = 20, l = 20)) + \n  theme(\n  plot.title = element_text(size = 12, face = \"bold\"),\n  plot.subtitle = element_text(size = 10)\n  )",
+    "text": "Question: How does a county’s life expectancy relate to its percentage of physically inactive individuals?\n\nCode#Question: How does a county's life expectancy relate to its percentage of physically inactive individuals?\n\njoined_chrd_2025_small |&gt;\n  filter(!is.na(County)) |&gt;\n  ggplot(aes(x = Physical.Inactivity.....Physically.Inactive, y = Life.Expectancy)) +\n  geom_point(color = \"green4\", alpha = 0.2) +\n  labs(x = \"Est. % of County Pop. Physically Inactive\", y = \"Est. County Life Expectancy\", title = \"Relationship between Physical Inactivity and Estimated Life Expectancy, by County\", caption = \"12/7/26. Source: Data Source: 2025 County Heath Rankings, University of Wisconsin Population Health Institute\") +\n  geom_smooth(method = \"lm\") +\n   theme_gray(base_family = \"times\")",
     "crumbs": [
       "EDA",
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>Owen L. EDA</span>"
@@ -196,12 +216,56 @@
   {
     "objectID": "wa/wa-member1.html",
     "href": "wa/wa-member1.html",
-    "title": "Appendix C — Member 1 First Name & Last Name Initial",
+    "title": "Appendix C — Owen L. Work Area",
     "section": "",
-    "text": "Work area to try code",
+    "text": "Exploring Distributions of Key Variables (Life Exp, % Physical Inactive, Access to Exercise)\nmin_life_exp mean_life_exp max_life_exp\n1     53.98081      75.14372     94.21899",
     "crumbs": [
       "Appendices",
-      "<span class='chapter-number'>C</span>  <span class='chapter-title'>Member 1 First Name & Last Name Initial</span>"
+      "<span class='chapter-number'>C</span>  <span class='chapter-title'>Owen L. Work Area</span>"
+    ]
+  },
+  {
+    "objectID": "wa/wa-member1.html#bivariate-scatterplots",
+    "href": "wa/wa-member1.html#bivariate-scatterplots",
+    "title": "Appendix C — Owen L. Work Area",
+    "section": "Bivariate Scatterplots",
+    "text": "Bivariate Scatterplots",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>C</span>  <span class='chapter-title'>Owen L. Work Area</span>"
+    ]
+  },
+  {
+    "objectID": "wa/wa-member1.html#faceted-by-county-type",
+    "href": "wa/wa-member1.html#faceted-by-county-type",
+    "title": "Appendix C — Owen L. Work Area",
+    "section": "Faceted by County Type",
+    "text": "Faceted by County Type",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>C</span>  <span class='chapter-title'>Owen L. Work Area</span>"
+    ]
+  },
+  {
+    "objectID": "wa/wa-member1.html#bivariate-access-to-exercise-opportunities",
+    "href": "wa/wa-member1.html#bivariate-access-to-exercise-opportunities",
+    "title": "Appendix C — Owen L. Work Area",
+    "section": "Bivariate Access to Exercise Opportunities",
+    "text": "Bivariate Access to Exercise Opportunities",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>C</span>  <span class='chapter-title'>Owen L. Work Area</span>"
+    ]
+  },
+  {
+    "objectID": "wa/wa-member1.html#faceted-by-county-type-1",
+    "href": "wa/wa-member1.html#faceted-by-county-type-1",
+    "title": "Appendix C — Owen L. Work Area",
+    "section": "Faceted by County Type",
+    "text": "Faceted by County Type\n\nCode# With Access to Exercise\nchrd_dataset |&gt;\n  filter(!is.na(Broad_County_Type)) |&gt;\n  ggplot(aes(x = Access.to.Exercise.Opportunities.....With.Access.to.Exercise.Opportunities, y = Life.Expectancy)) +\n  geom_point(color = \"red3\",alpha = 0.2) +\n  labs(x = \"Est. % of County Pop. With Access to Exercise Opportunities\", y = \"Est. County Life Expectancy\", title = \"Relationship Between Exercise Opportunity and Life Expectancy, by County Type\", caption = \"12/11/26\") +\n  geom_smooth(method = \"lm\") +\n  facet_wrap(~Broad_County_Type) + \n theme_bw(base_family = \"times\")",
+    "crumbs": [
+      "Appendices",
+      "<span class='chapter-number'>C</span>  <span class='chapter-title'>Owen L. Work Area</span>"
     ]
   },
   {
