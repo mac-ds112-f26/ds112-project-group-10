@@ -20,13 +20,16 @@ chrd_dataset |>
     mean_life_exp = mean(Life.Expectancy, na.rm = TRUE),
     max_life_exp  = max(Life.Expectancy, na.rm = TRUE)
   )
+```
 
+# % Physically Inactive by County
+```{r, echo = FALSE}
 chrd_dataset |>
   filter(!is.na(County), County != "") |>
   ggplot(aes(x = Physical.Inactivity.....Physically.Inactive)) +
   geom_density(fill = "green4", alpha = 0.7) +
   labs(x = "% of County Pop. Physically Inactive", y = "Density", title = "Density Plot of % Physically Inactive by County", caption = "12/11/26") +
-theme_gray(base_family = "times") 
+theme_bw(base_family = "times") 
 
 chrd_dataset |>
    filter(!is.na(County), County != "") |>
@@ -35,13 +38,17 @@ chrd_dataset |>
     mean_phy_inactive = mean(Physical.Inactivity.....Physically.Inactive, na.rm = TRUE),
     max_phy_inactive  = max(Physical.Inactivity.....Physically.Inactive, na.rm = TRUE)
   )
+```
+
+# Acess to Exercise Opportunities by County
+```{r, echo = FALSE}
 
 chrd_dataset |>
   filter(!is.na(County), County != "") |>
   ggplot(aes(x = Access.to.Exercise.Opportunities.....With.Access.to.Exercise.Opportunities)) +
   geom_density(fill = "red3", alpha = 0.7) +
   labs(x = "% of County Pop. with Access to Exercise Opportunities", y = "Density", title = "Density Plot of % with Access to Exercise Opportunities by County", caption = "12/11/26") +
-   theme_gray(base_family = "times")
+   theme_bw(base_family = "times")
 
 chrd_dataset |>
    filter(!is.na(County), County != "") |>
@@ -63,7 +70,7 @@ chrd_dataset |>
   geom_point(color = "green4", alpha = 0.2) +
   labs(x = "Est. % of County Pop. Physically Inactive", y = "Est. County Life Expectancy", title = "Relationship between Physical Inactivity and Estimated Life Expectancy, by County", caption = "1211/26") +
   geom_smooth(method = "lm") +
-   theme_gray(base_family = "times")
+   theme_bw(base_family = "times")
 
 # For Access to Exercise Opportunities
 ```
@@ -78,7 +85,7 @@ chrd_dataset |>
   labs(x = "Est. % Physically Inactive in County", y = "Est. County Life Expectancy", title = "Relationship Between Physical Inactivity and Life Expectancy, by County Type", caption = "12/11/26") +
   geom_smooth(method = "lm") +
     facet_wrap(~Broad_County_Type) +
-  theme_gray(base_family = "times")
+  theme_bw(base_family = "times")
 ```
 
 ## Bivariate Access to Exercise Opportunities
@@ -89,7 +96,7 @@ chrd_dataset |>
   geom_point(color = "red3",alpha = 0.2) +
   labs(x = "Est. % of County Pop. With Access to Exercise Opportunities", y = "Est. County Life Expectancy", title = "Relationship between Access to Exercise Opportunites and Estimated Life Expectancy, \n by County", caption = "12/11/26") +
   geom_smooth(method = "lm") +
-   theme_gray(base_family = "times")
+   theme_bw(base_family = "times")
 ```
 
 ## Faceted by County Type
@@ -102,9 +109,9 @@ chrd_dataset |>
   labs(x = "Est. % of County Pop. With Access to Exercise Opportunities", y = "Est. County Life Expectancy", title = "Relationship Between Exercise Opportunity and Life Expectancy, by County Type", caption = "12/11/26") +
   geom_smooth(method = "lm") +
   facet_wrap(~Broad_County_Type) + 
- theme_gray(base_family = "times") 
+ theme_bw(base_family = "times") 
 ```
-
+# Correlation Coefficients: Physical Inactivity and Exercise Opportunities with Life Expectancy
 ```{r, echo = FALSE}
 cor(chrd_dataset$Physical.Inactivity.....Physically.Inactive, chrd_dataset$Life.Expectancy, use = "complete.obs")
 
