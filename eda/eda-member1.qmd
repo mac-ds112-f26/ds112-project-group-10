@@ -33,8 +33,9 @@ chrd_2025_additional |>
 chrd_2025_additional |>
   filter(!is.na(County), County != "") |>
   ggplot(aes(x = Physical.Inactivity.....Physically.Inactive)) +
-  geom_density(fill = "red3", alpha = 0.7) +
-  labs(x = "% of County Pop. Physically Inactive")
+  geom_density(fill = "green4", alpha = 0.7) +
+  labs(x = "% of County Pop. Physically Inactive", y = "Density", title = "Density Plot of % Physically Inactive by County", caption = "12/7/26. Data Source: 2025 County Heath Rankings, University of Wisconsin Population Health Institute") +
+theme_gray(base_family = "times")
 
 chrd_2025_additional |>
    filter(!is.na(County), County != "") |>
@@ -47,8 +48,9 @@ chrd_2025_additional |>
 chrd_2025_select |>
   filter(!is.na(County), County != "") |>
   ggplot(aes(x = Access.to.Exercise.Opportunities.....With.Access.to.Exercise.Opportunities)) +
-  geom_density(fill = "green4", alpha = 0.7) +
-  labs(x = "% of County Pop. with Access to Exercise Opportunities")
+  geom_density(fill = "red3", alpha = 0.7) +
+  labs(x = "% of County Pop. with Access to Exercise Opportunities", y = "Density", title = "Density Plot of % with Access to Exercise Opportunities by County", caption = "12/7/26. Data Source: 2025 County Heath Rankings, University of Wisconsin Population Health Institute") +
+   theme_gray(base_family = "times")
 
 chrd_2025_select |>
    filter(!is.na(County), County != "") |>
@@ -76,7 +78,7 @@ chrd_2025_select_small <- chrd_2025_select |>
 joined_chrd_2025_small <- chrd_2025_additional_small |>
   full_join(chrd_2025_select_small)
 ```
-\
+
 
 ## Question: How does a county's life expectancy relate to its percentage of physically inactive individuals?
 
@@ -86,16 +88,14 @@ joined_chrd_2025_small <- chrd_2025_additional_small |>
 joined_chrd_2025_small |>
   filter(!is.na(County)) |>
   ggplot(aes(x = Physical.Inactivity.....Physically.Inactive, y = Life.Expectancy)) +
-  geom_point(color = "red3", alpha = 0.2) +
-  labs(x = "Est. % of County Pop. Physically Inactive", y = "Est. County Life Expectancy") +
-  geom_smooth(method = "lm")
+  geom_point(color = "green4", alpha = 0.2) +
+  labs(x = "Est. % of County Pop. Physically Inactive", y = "Est. County Life Expectancy", title = "Relationship between Physical Inactivity and Estimated Life Expectancy, by County", caption = "12/7/26. Source: Data Source: 2025 County Heath Rankings, University of Wisconsin Population Health Institute") +
+  geom_smooth(method = "lm") +
+   theme_gray(base_family = "times")
 
 ```
 
-```{r}
-model1 <- lm(Life.Expectancy ~ Physical.Inactivity.....Physically.Inactive, data = joined_chrd_2025_small)
-summary(model1)
-```
+
 
 
 # Analysis
@@ -110,11 +110,67 @@ summary(model1)
 joined_chrd_2025_small |>
   filter(!is.na(County)) |>
   ggplot(aes(x = Access.to.Exercise.Opportunities.....With.Access.to.Exercise.Opportunities, y = Life.Expectancy)) +
-  geom_point(color = "green4",alpha = 0.2) +
-  labs(x = "Est. % of County Pop. With Access to Exercise Opportunities", y = "Est. County Life Expectancy") +
-  geom_smooth(method = "lm")
+  geom_point(color = "red3",alpha = 0.2) +
+  labs(x = "Est. % of County Pop. With Access to Exercise Opportunities", y = "Est. County Life Expectancy", title = "Relationship between Acess to Exercise Opportunites and Estimated Life Expectancy, \n by County", caption = "12/7/26. Data Source: 2025 County Heath Rankings, University of Wisconsin Population Health Institute") +
+  geom_smooth(method = "lm") +
+   theme_gray(base_family = "times")
 ```
 # Analysis
 
 -  There is a clear, strong positive relationship between county life expectancy and access to exercise opportunities, although not quite as strong as the negative relationship in the prior graph. There are some interesting outliers in here, but otherwise nothing surprising. Once again, the original question is answered, but causation and the impact of other factors (which may both drive up life expectancy and be associated with increased access to exercise opportunities) are not determined. More follow-up charts might explore the relationship between our independent variables and other health outcomes which are similar or related to life expectancy. 
+
+```{r}
+county_types <- read.csv("county_classification_CDC.csv")
+
+county_types_clean <- county_types |>
+  mutate(County = str_trim(str_replace_all(County_name, "(County|Parish|Borough|Census Area|Municipality|Planning Region|City and Borough)", ""))) |>
+  rename(County_Type = X2023.Code) |>
+  mutate(State = state.name[match(State, state.abb)]) |>
+  select(County, State, County_Type) |>
+  mutate(
+    Broad_County_Type = case_when(
+      County_Type %in% c("1 - Large central metro", "2 - Large fringe metro") ~ "Large Metro",
+      County_Type %in% c("3 - Medium metro", "4 - Small metro") ~ "Medium-to-Small Metro",
+      County_Type %in% c("5 - Micropolitan", "6 - Noncore") ~ "Micropolitan/Rural",
+      
+      TRUE ~ NA_character_
+    )
+  )
+```
+
+```{r}
+#|fig.width: 15
+#|out.width: "100%"
+chrd_2025_with_county_types <- joined_chrd_2025_small |>
+  filter(County != "", State != "") |>
+  left_join(county_types_clean) 
+
+chrd_2025_with_county_types |>
+  filter(!is.na(Broad_County_Type)) |>
+  ggplot(aes(x = Access.to.Exercise.Opportunities.....With.Access.to.Exercise.Opportunities, y = Life.Expectancy)) +
+  geom_point(color = "red3",alpha = 0.2) +
+  labs(x = "Est. % of County Pop. With Access to Exercise Opportunities", y = "Est. County Life Expectancy", title = "Relationship Between Exercise Opportunity and Life Expectancy, by County Type", caption = "12/11/26") +
+  geom_smooth(method = "lm") +
+  facet_wrap(~Broad_County_Type) + 
+ theme_gray(base_family = "times")
+  
+
+```
+
+
+```{r}
+#|fig.width: 15
+#|out.width: "100%"
+chrd_2025_with_county_types <- joined_chrd_2025_small |>
+  filter(County != "", State != "") |>
+  left_join(county_types_clean) 
+
+chrd_2025_with_county_types |>
+  filter(!is.na(Broad_County_Type)) |>
+  ggplot(aes(x = Physical.Inactivity.....Physically.Inactive, y = Life.Expectancy)) +
+  geom_point(color = "green4",alpha = 0.2) +
+  labs(x = "Est. % Physically Inactive in County", y = "Est. County Life Expectancy", title = "Relationship Between Physical Inactivity and Life Expectancy, by County Type", caption = "12/11/26") +
+  geom_smooth(method = "lm") +
+  facet_wrap(~Broad_County_Type)
+```
 
