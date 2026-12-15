@@ -4,17 +4,7 @@
     "href": "index.html",
     "title": "How Athletic Activity Affects Life Expectancy",
     "section": "",
-    "text": "3,159 county-level observations",
-    "crumbs": [
-      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Data Story: The Relationship Between Physical Activity & Life Expectancy</span>"
-    ]
-  },
-  {
-    "objectID": "index.html#exploring-distributions-of-key-variables-life-exp-physical-inactive-access-to-exercise",
-    "href": "index.html#exploring-distributions-of-key-variables-life-exp-physical-inactive-access-to-exercise",
-    "title": "How Athletic Activity Affects Life Expectancy",
-    "section": "Exploring Distributions of Key Variables (Life Exp, % Physical Inactive, Access to Exercise)",
-    "text": "Exploring Distributions of Key Variables (Life Exp, % Physical Inactive, Access to Exercise)\n\n\n  min_life_exp mean_life_exp max_life_exp\n1     53.98081      75.14372     94.21899",
+    "text": "Datasets\nWe combine three datasets in our analysis. Two come from the 2025 County Health Rankings & Roadmap, published by the university of Wisconsin. These are the select health measures and additional health measures datasets. The third comes from the CDC’s 2023 county classification dataset, which allows us to test if our relationships hold across different county types. In our combined dataset, we have 3,159 conty-level observations from 49 out of the 50 states (There is no classification data for Connecticut).\n## Exploring Distributions of Key Variables (Life Exp, % Physical Inactive, Access to Exercise)",
     "crumbs": [
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>Data Story: The Relationship Between Physical Activity & Life Expectancy</span>"
     ]
@@ -24,7 +14,7 @@
     "href": "index.html#bivariate-scatterplots",
     "title": "How Athletic Activity Affects Life Expectancy",
     "section": "Bivariate Scatterplots",
-    "text": "Bivariate Scatterplots",
+    "text": "Bivariate Scatterplots\n\n\n\n\n\n\n\n\nScatterplot of physical inactivity (x) vs. life expectancy (y).Each point is one county. Low alpha (0.2) makes overlapping points show up as darker areas, so we can see where most counties cluster. geom_smooth(method = “lm”). Adds a straight regression line to show the overall trend. A clear negative correlation can be observed between Physical Inactivity and Life Expectancy within a county.",
     "crumbs": [
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>Data Story: The Relationship Between Physical Activity & Life Expectancy</span>"
     ]
@@ -34,27 +24,27 @@
     "href": "index.html#faceted-by-county-type",
     "title": "How Athletic Activity Affects Life Expectancy",
     "section": "Faceted by County Type",
-    "text": "Faceted by County Type",
+    "text": "Faceted by County Type\n\n\n\n\n\n\n\n\nSame inactivity vs. life expectancy scatterplot as above, but split into separate panels by Broad_County_Type (facet_wrap). This lets us check whether the relationship looks the same across different kinds of counties, or whether the overall trend is being driven by one type. Counties with no type are dropped. The negative relationship holds and does not substantially differ across the three types of counties. Rural counties do tend to contain more outliers.",
     "crumbs": [
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>Data Story: The Relationship Between Physical Activity & Life Expectancy</span>"
     ]
   },
   {
-    "objectID": "index.html#bivariate-access-to-exercise-opportunities",
-    "href": "index.html#bivariate-access-to-exercise-opportunities",
+    "objectID": "index.html#independent-variable-2-access-to-exercise-opportunities",
+    "href": "index.html#independent-variable-2-access-to-exercise-opportunities",
     "title": "How Athletic Activity Affects Life Expectancy",
-    "section": "Bivariate Access to Exercise Opportunities",
-    "text": "Bivariate Access to Exercise Opportunities",
+    "section": "Independent variable #2: Access to exercise opportunities",
+    "text": "Independent variable #2: Access to exercise opportunities\n\n\n\n\n\n\n\n\nScatterplot of access to exercise opportunities (x) vs. life expectancy (y), with one point per county abd a linear trend line. This is the second explanatory variable, so we use red to match the access-to-exercise density plot earlier. We once again observe a strong relationship, but this time it is positive.\nFaceting by County Type\n\n\n\n\n\n\n\n\nAccess to exercise vs. life expectancy again, split into panels by county type, so we can compare the relationship across county types as we did for inactivity. Once again, the broader trend holds across different levels of urbanization. However, one can observe that large and medium-to-small metro counties tend to cluster more on the higher end of the scale for both variables, compared to rural counties.\n\n\n[1] -0.7034216\n\n\n[1] 0.3699701\n\n\nCorrelation coefficients (r) between life expectancy and each explanatory variable. Values range ranges from -1 to 1, and gives a single number for the strength and direction of the linear trends we saw in the scatterplots. use = “complete.obs” ignores any rows with missing values in either variable.",
     "crumbs": [
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>Data Story: The Relationship Between Physical Activity & Life Expectancy</span>"
     ]
   },
   {
-    "objectID": "index.html#faceted-by-county-type-1",
-    "href": "index.html#faceted-by-county-type-1",
+    "objectID": "index.html#further-informaiton",
+    "href": "index.html#further-informaiton",
     "title": "How Athletic Activity Affects Life Expectancy",
-    "section": "Faceted by County Type",
-    "text": "Faceted by County Type\n\nCode# With Access to Exercise\nchrd_dataset |&gt;\n  filter(!is.na(Broad_County_Type)) |&gt;\n  ggplot(aes(x = Access.to.Exercise.Opportunities.....With.Access.to.Exercise.Opportunities, y = Life.Expectancy)) +\n  geom_point(color = \"red3\",alpha = 0.2) +\n  labs(x = \"Est. % of County Pop. With Access to Exercise Opportunities\", y = \"Est. County Life Expectancy\", title = \"Relationship Between Exercise Opportunity and Life Expectancy, by County Type\", caption = \"12/11/26\") +\n  geom_smooth(method = \"lm\") +\n  facet_wrap(~Broad_County_Type) + \n theme_bw(base_family = \"times\")",
+    "section": "Further Informaiton",
+    "text": "Further Informaiton\n###For a visual presentation of the infromation contained within this report, click on the links to our youtube video and slides embedded below:\n\n\n\nSlides",
     "crumbs": [
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>Data Story: The Relationship Between Physical Activity & Life Expectancy</span>"
     ]
