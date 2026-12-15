@@ -1,6 +1,48 @@
 ---
 title: "Owen L. Work Area"
 ---
+
+```{r}
+library(tidyverse)
+chrd_2025_select <- read.csv("chrd_2025_select_measures.csv")
+
+chrd_2025_additional <- read.csv("chrd_2025_additional_measures.csv")
+```
+
+
+
+```{r}
+
+#Cleaning and Joining Datasets 
+chrd_2025_additional_small <- chrd_2025_additional |>
+  select(FIPS, State, County, Life.Expectancy, Life.Expectancy...95..CI...High, Life.Expectancy...95..CI...Low, Physical.Inactivity.....Physically.Inactive, Physical.Inactivity...95..CI...High, Physical.Inactivity...95..CI...Low)
+
+chrd_2025_select_small <- chrd_2025_select |>
+  select(FIPS, State, County, Access.to.Exercise.Opportunities.....With.Access.to.Exercise.Opportunities, Access.to.Exercise.Opportunities.....With.Access.to.Exercise.Opportunities, Premature.Death...Years.of.Potential.Life.Lost.Rate, Premature.Death...95..CI...High, Premature.Death...95..CI...Low)
+
+joined_chrd_2025_small <- chrd_2025_additional_small |>
+  full_join(chrd_2025_select_small)
+```
+
+```{r}
+county_types <- read.csv("county_classification_CDC.csv")
+
+county_types_clean <- county_types |>
+  mutate(County = str_trim(str_replace_all(County_name, "(County|Parish|Borough|Census Area|Municipality|Planning Region|City and Borough)", ""))) |>
+  rename(County_Type = X2023.Code) |>
+  mutate(State = state.name[match(State, state.abb)]) |>
+  select(County, State, County_Type) |>
+  mutate(
+    Broad_County_Type = case_when(
+      County_Type %in% c("1 - Large central metro", "2 - Large fringe metro") ~ "Large Metro",
+      County_Type %in% c("3 - Medium metro", "4 - Small metro") ~ "Medium-to-Small Metro",
+      County_Type %in% c("5 - Micropolitan", "6 - Noncore") ~ "Micropolitan/Rural",
+      
+      TRUE ~ NA_character_
+    )
+  )
+```
+
 ```{r}
 chrd_dataset <- read.csv("COMP112_data_story_full_dataset.csv")
 ```

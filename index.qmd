@@ -18,18 +18,10 @@ library(tidyverse)
 chrd_dataset <- read.csv("COMP112_data_story_full_dataset.csv")
 ```
 
-# 3,159 county-level observations
-
+## Datasets
+We combine three datasets in our analysis. Two come from the 2025 County Health Rankings & Roadmap, published by the university of Wisconsin. These are the select health measures and additional health measures datasets. The third comes from the CDC's 2023 county classification dataset, which allows us to test if our relationships hold across different county types. In our combined dataset, we have 3,159 conty-level observations from 49 out of the 50 states (There is no classification data for Connecticut).
+\
 ## Exploring Distributions of Key Variables (Life Exp, % Physical Inactive, Access to Exercise)
-```{r, echo = FALSE}
-chrd_dataset |>
-   filter(!is.na(County), County != "") |>
-  summarize(
-    min_life_exp  = min(Life.Expectancy, na.rm = TRUE),
-    mean_life_exp = mean(Life.Expectancy, na.rm = TRUE),
-    max_life_exp  = max(Life.Expectancy, na.rm = TRUE)
-  )
-```
 
 # % Physically Inactive by County
 ```{r, echo = FALSE}
@@ -39,15 +31,8 @@ chrd_dataset |>
   geom_density(fill = "green4", alpha = 0.7) +
   labs(x = "% of County Pop. Physically Inactive", y = "Density", title = "Density Plot of % Physically Inactive by County", subtitle = "The distribution is slightly right-skewed", caption = "12/11/26") +
 theme_bw(base_family = "times") 
-
-chrd_dataset |>
-   filter(!is.na(County), County != "") |>
-  summarize(
-    min_phy_inactive  = min(Physical.Inactivity.....Physically.Inactive, na.rm = TRUE),
-    mean_phy_inactive = mean(Physical.Inactivity.....Physically.Inactive, na.rm = TRUE),
-    max_phy_inactive  = max(Physical.Inactivity.....Physically.Inactive, na.rm = TRUE)
-  )
 ```
+Starting with a Density plot of the % of each county's population that is physically inactive. This shows the shape of the distribution (center, spread, skew) across county
 
 # Acess to Exercise Opportunities by County
 ```{r, echo = FALSE}
@@ -58,16 +43,8 @@ chrd_dataset |>
   geom_density(fill = "red3", alpha = 0.7) +
   labs(x = "% of County Pop. with Access to Exercise Opportunities", y = "Density", title = "Density Plot of % with Access to Exercise Opportunities by County", subtitle = "The distribution is fairly left-skewed", caption = "12/11/26") +
    theme_bw(base_family = "times")
-
-chrd_dataset |>
-   filter(!is.na(County), County != "") |>
-  summarize(
-    min_excercise_access  = min(Access.to.Exercise.Opportunities.....With.Access.to.Exercise.Opportunities, na.rm = TRUE),
-    mean_excercise_access= mean(Access.to.Exercise.Opportunities.....With.Access.to.Exercise.Opportunities, na.rm = TRUE),
-    max_exercise_access = max(Access.to.Exercise.Opportunities.....With.Access.to.Exercise.Opportunities, na.rm = TRUE)
-  )
 ```
-
+Density plot of the % of each county's population with access to exercise opportunities (red, so it's easy to tell apart from the green inactivity plots).
 
 ## Bivariate Scatterplots
 ```{r, echo = FALSE}
@@ -83,6 +60,7 @@ chrd_dataset |>
 
 # For Access to Exercise Opportunities
 ```
+Scatterplot of physical inactivity (x) vs. life expectancy (y).Each point is one county. Low alpha (0.2) makes overlapping points show up as darker areas, so we can see where most counties cluster. geom_smooth(method = "lm"). Adds a straight regression line to show the overall trend. A clear negative correlation can be observed between Physical Inactivity and Life Expectancy within a county.
 
 ## Faceted by County Type
 ```{r, echo = FALSE}
@@ -96,8 +74,11 @@ chrd_dataset |>
     facet_wrap(~Broad_County_Type) +
   theme_bw(base_family = "times")
 ```
+Same inactivity vs. life expectancy scatterplot as above, but split into separate panels by Broad_County_Type (facet_wrap). This lets us check whether the relationship looks the same across different kinds of counties, or whether the overall trend is being driven by one type. Counties with no type are dropped. The negative relationship holds and does not substantially differ across the three types of counties. Rural counties do tend to contain more outliers.
 
-## Bivariate Access to Exercise Opportunities
+
+
+## Independent variable #2: Access to exercise opportunities
 ```{r, echo = FALSE}
 chrd_dataset |>
   filter(!is.na(County)) |>
@@ -107,8 +88,11 @@ chrd_dataset |>
   geom_smooth(method = "lm") +
    theme_bw(base_family = "times")
 ```
+Scatterplot of access to exercise opportunities (x) vs. life expectancy (y), with one point per county abd a linear trend line. This is the second explanatory variable, so we use red to match the access-to-exercise density plot earlier. We once again observe a strong relationship, but this time it is positive.
 
-## Faceted by County Type
+
+
+### Faceting by County Type
 ```{r, echo = FALSE}
 # With Access to Exercise
 chrd_dataset |>
@@ -120,10 +104,27 @@ chrd_dataset |>
   facet_wrap(~Broad_County_Type) + 
  theme_bw(base_family = "times") 
 ```
+Access to exercise vs. life expectancy again, split into panels by county type, so we can compare the relationship across county types as we did for inactivity. Once again, the broader trend holds across different levels of urbanization. However, one can observe that large and medium-to-small metro counties tend to cluster more on the higher end of the scale for both variables, compared to rural counties. 
+
+
+
 
 ```{r, echo = FALSE}
 cor(chrd_dataset$Physical.Inactivity.....Physically.Inactive, chrd_dataset$Life.Expectancy, use = "complete.obs")
 
 cor(chrd_dataset$Access.to.Exercise.Opportunities.....With.Access.to.Exercise.Opportunities, chrd_dataset$Life.Expectancy, use = "complete.obs")
+```
+Correlation coefficients (r) between life expectancy and each explanatory variable. Values range ranges from -1 to 1, and gives a single number for the strength and direction of the linear trends we saw in the scatterplots. use = "complete.obs" ignores any rows with missing values in either variable.
+
+## Further Informaiton
+###For a visual presentation of the infromation contained within this report, click on the links to our youtube video and slides embedded below:
+
+{{< video youtube.com/watch?v=I0pNm1X6Y_w&feature=youtu.be>}}
+
+![Slides](https://docs.google.com/presentation/d/1vm1Qh2BYhiSQTjHKtqx31yQezumCmD0ovw9X2hxRZu4/edit?slide=id.h26dedc08009c0ae8_3_1#slide=id.h26dedc08009c0ae8_3_1){width=300}
+
+
+```{r, echo = FALSE}
+knitr::include_url("https://docs.google.com/presentation/d/1vm1Qh2BYhiSQTjHKtqx31yQezumCmD0ovw9X2hxRZu4/edit?slide=id.h26dedc08009c0ae8_3_1#slide=id.h26dedc08009c0ae8_3_1",height = "500px")
 ```
 
