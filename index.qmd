@@ -1,7 +1,37 @@
 ---
-title: "Data Story: The Relationship Between Physical Activity & Life Expectancy"
+title: "Report"
 author: "Owen Lafferty, Connor Davison, & Rubin Miller"
 ---
+
+
+
+{{< video youtube.com/watch?v=I0pNm1X6Y_w&feature=youtu.be>}}
+
+![Slides](https://docs.google.com/presentation/d/1vm1Qh2BYhiSQTjHKtqx31yQezumCmD0ovw9X2hxRZu4/edit?slide=id.h26dedc08009c0ae8_3_1#slide=id.h26dedc08009c0ae8_3_1){width=300}
+
+
+```{r, echo = FALSE}
+knitr::include_url("https://docs.google.com/presentation/d/1vm1Qh2BYhiSQTjHKtqx31yQezumCmD0ovw9X2hxRZu4/edit?slide=id.h26dedc08009c0ae8_3_1#slide=id.h26dedc08009c0ae8_3_1",height = "500px")
+```
+
+## Research Question
+
+- **What is the relationship between physical activity and life expectancy?**
+
+-  Our goal in asking this question is to determine whether there is indeed a correlation between exercise and this key health metric, and to what degree it is a strong association.
+
+### Motivation
+
+- When discussing ideas for project topics, we realized that we are all student-athletes at Macalester College. We became interested in the broader health benefits that sports, and exercise in general, might have on our lives, especially beyond college. The project is important for understanding and communicating the ways exercise can correlate with key health outcomes.
+
+## Background
+
+- 'Life Expectancy' refers to a statistical estimate of the average number of years a person is expected to live. It is generally measured from birth.
+
+- 'Physical Activity' can refer to any aerobic (cardio), muscle-strengthening, or balance/flexibility activity. It can be competitve or casual, and structued or unstructured.
+
+
+
 
 ```{r, echo = FALSE}
 #Loading two datasets into the environment
@@ -19,11 +49,27 @@ chrd_dataset <- read.csv("COMP112_data_story_full_dataset.csv")
 ```
 
 ## Datasets
-We combine three datasets in our analysis. Two come from the 2025 County Health Rankings & Roadmap, published by the university of Wisconsin. These are the select health measures and additional health measures datasets. The third comes from the CDC's 2023 county classification dataset, which allows us to test if our relationships hold across different county types. In our combined dataset, we have 3,159 conty-level observations from 49 out of the 50 states (There is no classification data for Connecticut).
-\
-## Exploring Distributions of Key Variables (Life Exp, % Physical Inactive, Access to Exercise)
 
-# % Physically Inactive by County
+- We combine three datasets in our analysis. Two come from the 2025 County Health Rankings & Roadmap, published by the university of Wisconsin. These are the select health measures and additional health measures datasets. Data was collected over the course of 2025. Both contain estimates for various health estimates and statistics at the couty level in the United States.
+
+- The third comes from the CDC's 2023 county classification dataset, which allows us to test if our relationships hold across different county types. A categorical 'broad_county_type' variable was mutated from more narrow categories in the initial dataset.
+
+- In our combined dataset, cleaned to include only the variables of interest, we have 3,159 county-level observations from 49 out of the 50 states (There is no classification data for Connecticut).
+
+### Key Variables
+
+- **Life Expectancy**: Estimated average life expectancy from birth for a county's population.
+
+- **Physical Inactivity**: Estimated percentage of a county's population who were physically inactive during the period of data collection.
+
+- **Access to Exercise Opportunities**: Estimated percentage of a county's population with access to exercise opportunities during the period of data collection.
+
+\
+## Exploring Distributions of Key Variables
+
+- In the density plots below, we visualize the distribution of our two independent variables: 
+
+### % Physically Inactive by County
 ```{r, echo = FALSE}
 chrd_dataset |>
   filter(!is.na(County), County != "") |>
@@ -32,9 +78,9 @@ chrd_dataset |>
   labs(x = "% of County Pop. Physically Inactive", y = "Density", title = "Density Plot of % Physically Inactive by County", subtitle = "The distribution is slightly right-skewed", caption = "12/11/26") +
 theme_bw(base_family = "times") 
 ```
-Starting with a Density plot of the % of each county's population that is physically inactive. This shows the shape of the distribution (center, spread, skew) across county
+This plot shows the shape of the distribution (center, spread, skew) of rates of physical inactivity across county. We see a cluster of values centered around 25% of a county's population. There is a longer 'tail' to the right of the plot, indicating a number of counties with an especially physically inactive population.
 
-# Acess to Exercise Opportunities by County
+### Acess to Exercise Opportunities by County
 ```{r, echo = FALSE}
 
 chrd_dataset |>
@@ -44,9 +90,13 @@ chrd_dataset |>
   labs(x = "% of County Pop. with Access to Exercise Opportunities", y = "Density", title = "Density Plot of % with Access to Exercise Opportunities by County", subtitle = "The distribution is fairly left-skewed", caption = "12/11/26") +
    theme_bw(base_family = "times")
 ```
-Density plot of the % of each county's population with access to exercise opportunities (red, so it's easy to tell apart from the green inactivity plots).
+Compared to Physical Inactivity, this measure is more strongly 'skewed,' this time to the left. While it is most common for a county to have about 50-75% of their population able to access exercise opportunities, one can observe a subset of counties with less than 25% of people able to do so. On the other end, there is a substantially subset of counties with close to or exactly 100% of the population with opportunities for exercise. 
+\
+## The Relationships Between Physical Inactivity & Access to Exercise Opportunities and Life Expectancy
 
-## Bivariate Scatterplots
+- Now, we employ basic bivariate scatterplots to begin answering our research question. We start with physical inactivity:
+
+### Physical Inactivity and Life Expectancy
 ```{r, echo = FALSE}
 # For % Physically Inactive
 
@@ -60,9 +110,33 @@ chrd_dataset |>
 
 # For Access to Exercise Opportunities
 ```
-Scatterplot of physical inactivity (x) vs. life expectancy (y).Each point is one county. Low alpha (0.2) makes overlapping points show up as darker areas, so we can see where most counties cluster. geom_smooth(method = "lm"). Adds a straight regression line to show the overall trend. A clear negative correlation can be observed between Physical Inactivity and Life Expectancy within a county.
+The plot indicates an obvious, negative association between higher rates of physical inactivity and life expectancy. While a number of outliers can be observed, most observations tend to fall fairly close to where the line of best fit would predict them to be. This relationship aligns with what conventional wisdom would predict regarding the health effects of physical activity (or lack thereof).
 
-## Faceted by County Type
+### Access to Exercise Opportunities & Life Expectancy
+```{r, echo = FALSE}
+chrd_dataset |>
+  filter(!is.na(County)) |>
+  ggplot(aes(x = Access.to.Exercise.Opportunities.....With.Access.to.Exercise.Opportunities, y = Life.Expectancy)) +
+  geom_point(color = "red3",alpha = 0.2) +
+  labs(x = "Est. % of County Pop. With Access to Exercise Opportunities", y = "Est. County Life Expectancy", title = "Relationship between Access to Exercise Opportunites and Estimated Life Expectancy, \n by County", caption = "12/11/26") +
+  geom_smooth(method = "lm") +
+   theme_bw(base_family = "times")
+```
+We now observe a *positive* relationship between Access to Exercise Opportunities and Life Expectancy. Once again, this is perhaps what one would expect the chart to look like, especially given the findings of the previous graph. Notably, however, the slope is not quite as steep for this variable, and from a glance, there appear to be slightly more outliers here compared to the previous graph.
+
+### Strength of Relationships
+```{r, echo = FALSE}
+cor(chrd_dataset$Physical.Inactivity.....Physically.Inactive, chrd_dataset$Life.Expectancy, use = "complete.obs")
+
+cor(chrd_dataset$Access.to.Exercise.Opportunities.....With.Access.to.Exercise.Opportunities, chrd_dataset$Life.Expectancy, use = "complete.obs")
+```
+Correlation coefficients are a measure of the strength of a relationship between two variables, where '1' indicates a perfectly positive correlation and '-1' indicates a perfectly negative relationship. We use them here to compare the strengths of the two relationships we test here. Confirming the eye test, the negative correlation between physical inactivity and life expectancy (above) is stronger than the positive association between life expectancy and access to exercise opportunities. This makes sense: % physical inactive is a measure of people's actual exercise habits, while access to exercise only measures *opportunities* to engage in physical activity. It does not account for whether those opportunities are taken advantage of.
+\
+## Going Deeper: Differentiating by County Type
+
+- To investigate further, we decided to tests whether the relationship holds across three different 'classifications' of county: Large Metro (Big cities and their suburbs, i.e. the 7-county Twin Cities Metro Area), Medium-to-small metro (counties containing mid-sized cities and urban areas, such as Duluth or Bemidji), and micropolitan/rural (such as most counties in sparsely-populated Western Minnesota). Since these labels carry significant implications for infrastructure, economic activity, and population size, separating them into distinct samples seemed an apt way to test the robustness of the relationship observed above.
+
+### Physical Inactivity and Life Expectancy Across County Types
 ```{r, echo = FALSE}
 # With % Physically Inactive
 chrd_dataset |>
@@ -74,25 +148,11 @@ chrd_dataset |>
     facet_wrap(~Broad_County_Type) +
   theme_bw(base_family = "times")
 ```
-Same inactivity vs. life expectancy scatterplot as above, but split into separate panels by Broad_County_Type (facet_wrap). This lets us check whether the relationship looks the same across different kinds of counties, or whether the overall trend is being driven by one type. Counties with no type are dropped. The negative relationship holds and does not substantially differ across the three types of counties. Rural counties do tend to contain more outliers.
+The previously-observed negative correlation holds across all three county types. Moreover, the slopes do not appear to differ substantially from one another. Scrutinizing the distribution of data points, we do observe that counties in large and medium-to-small metro areas tend to (on average) slightly outperform rural counties in both metrics. We also now see that the vast majority of outliers in this relationship are rural counties. This could potentially be a product of their lower population sizes. For example, a group of abnormally long-living individuals can sway estimated life expectancy more dramatically in a rural county than in a densely-populated urban county. The sample size of counties is also simply much larger than the samples for the other two categories, which may also explain the uptick in outliers.
 
 
 
-## Independent variable #2: Access to exercise opportunities
-```{r, echo = FALSE}
-chrd_dataset |>
-  filter(!is.na(County)) |>
-  ggplot(aes(x = Access.to.Exercise.Opportunities.....With.Access.to.Exercise.Opportunities, y = Life.Expectancy)) +
-  geom_point(color = "red3",alpha = 0.2) +
-  labs(x = "Est. % of County Pop. With Access to Exercise Opportunities", y = "Est. County Life Expectancy", title = "Relationship between Access to Exercise Opportunites and Estimated Life Expectancy, \n by County", caption = "12/11/26") +
-  geom_smooth(method = "lm") +
-   theme_bw(base_family = "times")
-```
-Scatterplot of access to exercise opportunities (x) vs. life expectancy (y), with one point per county abd a linear trend line. This is the second explanatory variable, so we use red to match the access-to-exercise density plot earlier. We once again observe a strong relationship, but this time it is positive.
-
-
-
-### Faceting by County Type
+###  Physical Inactivity and Life Expectancy Across County Types
 ```{r, echo = FALSE}
 # With Access to Exercise
 chrd_dataset |>
@@ -104,27 +164,18 @@ chrd_dataset |>
   facet_wrap(~Broad_County_Type) + 
  theme_bw(base_family = "times") 
 ```
-Access to exercise vs. life expectancy again, split into panels by county type, so we can compare the relationship across county types as we did for inactivity. Once again, the broader trend holds across different levels of urbanization. However, one can observe that large and medium-to-small metro counties tend to cluster more on the higher end of the scale for both variables, compared to rural counties. 
+Once again, the relationship observed previously holds across all three types of county. This time, we can observe more dramatic variation across different geographies. Large Metro counties tend to especially outperform on access to exercise, with a cluster of data points at or near 100%. Medium-to-small metro counties also outperform rural counties on average, although to a lesser extent. Given the advantages in infrastructure and density which are generally associated with urbanization, this pattern is not a particularly surprising one. Once again, most outliers are observed in the rural category.
+
+## Conclusions and Limitations
+
+- Across our graphs, **rate of physical inactivity is always negatively associated with estimated life expectancy, while access to exercise opportunities is always positively correlated with life expectancy.**
+
+- However, our findings come with a number of limitations. Most signifcantly, we cannot prove any *causation* within our relationships, only correlation. Life expectancy can be influenced by a wide variety of confounding variables, and it may be that one or more of those hidden variables is responsible for the variation in all three of the measures we tested. Take a county's median income level, for example: a richer population may have a higher standard of living across the board, increasing their life expectancy, *and* have greater access to exercise opportunities on account of having the money to live in more developed areas. Future iterations on this research question should attempt to account for this.
+
+- Additionally, we cannot directly the effects of an individual's level of physical activity and their life expectancy, as our data is aggregated at the county level. Future research could attempt to utilize datasets on the individual level to dig deeper into our question.
 
 
+## Further Information
 
-
-```{r, echo = FALSE}
-cor(chrd_dataset$Physical.Inactivity.....Physically.Inactive, chrd_dataset$Life.Expectancy, use = "complete.obs")
-
-cor(chrd_dataset$Access.to.Exercise.Opportunities.....With.Access.to.Exercise.Opportunities, chrd_dataset$Life.Expectancy, use = "complete.obs")
-```
-Correlation coefficients (r) between life expectancy and each explanatory variable. Values range ranges from -1 to 1, and gives a single number for the strength and direction of the linear trends we saw in the scatterplots. use = "complete.obs" ignores any rows with missing values in either variable.
-
-## Further Informaiton
-###For a visual presentation of the infromation contained within this report, click on the links to our youtube video and slides embedded below:
-
-{{< video youtube.com/watch?v=I0pNm1X6Y_w&feature=youtu.be>}}
-
-![Slides](https://docs.google.com/presentation/d/1vm1Qh2BYhiSQTjHKtqx31yQezumCmD0ovw9X2hxRZu4/edit?slide=id.h26dedc08009c0ae8_3_1#slide=id.h26dedc08009c0ae8_3_1){width=300}
-
-
-```{r, echo = FALSE}
-knitr::include_url("https://docs.google.com/presentation/d/1vm1Qh2BYhiSQTjHKtqx31yQezumCmD0ovw9X2hxRZu4/edit?slide=id.h26dedc08009c0ae8_3_1#slide=id.h26dedc08009c0ae8_3_1",height = "500px")
-```
+- For a visual presentation of the infromation contained within this report, click on the links to our YouTube video and slides embedded at the top of the page.
 
