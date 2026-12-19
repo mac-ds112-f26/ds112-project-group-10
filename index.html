@@ -400,12 +400,22 @@ cookieconsent.run({
 <a href="#datasets" id="toc-datasets" class="nav-link" data-scroll-target="#datasets">Datasets</a>
   <ul class="collapse">
 <li><a href="#key-variables" id="toc-key-variables" class="nav-link" data-scroll-target="#key-variables">Key Variables</a></li>
-  <li><a href="#physically-inactive-by-county" id="toc-physically-inactive-by-county" class="nav-link" data-scroll-target="#physically-inactive-by-county">% Physically Inactive by County</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#exploring-distributions-of-key-variables" id="toc-exploring-distributions-of-key-variables" class="nav-link" data-scroll-target="#exploring-distributions-of-key-variables">Exploring Distributions of Key Variables</a>
+  <ul class="collapse">
+<li><a href="#physically-inactive-by-county" id="toc-physically-inactive-by-county" class="nav-link" data-scroll-target="#physically-inactive-by-county">% Physically Inactive by County</a></li>
   <li><a href="#acess-to-exercise-opportunities-by-county" id="toc-acess-to-exercise-opportunities-by-county" class="nav-link" data-scroll-target="#acess-to-exercise-opportunities-by-county">Acess to Exercise Opportunities by County</a></li>
   <li><a href="#physical-inactivity-and-life-expectancy" id="toc-physical-inactivity-and-life-expectancy" class="nav-link" data-scroll-target="#physical-inactivity-and-life-expectancy">Physical Inactivity and Life Expectancy</a></li>
   <li><a href="#access-to-exercise-opportunities-life-expectancy" id="toc-access-to-exercise-opportunities-life-expectancy" class="nav-link" data-scroll-target="#access-to-exercise-opportunities-life-expectancy">Access to Exercise Opportunities &amp; Life Expectancy</a></li>
   <li><a href="#strength-of-relationships" id="toc-strength-of-relationships" class="nav-link" data-scroll-target="#strength-of-relationships">Strength of Relationships</a></li>
-  <li><a href="#physical-inactivity-and-life-expectancy-across-county-types" id="toc-physical-inactivity-and-life-expectancy-across-county-types" class="nav-link" data-scroll-target="#physical-inactivity-and-life-expectancy-across-county-types">Physical Inactivity and Life Expectancy Across County Types</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#going-deeper-differentiating-by-county-type" id="toc-going-deeper-differentiating-by-county-type" class="nav-link" data-scroll-target="#going-deeper-differentiating-by-county-type">Going Deeper: Differentiating by County Type</a>
+  <ul class="collapse">
+<li><a href="#physical-inactivity-and-life-expectancy-across-county-types" id="toc-physical-inactivity-and-life-expectancy-across-county-types" class="nav-link" data-scroll-target="#physical-inactivity-and-life-expectancy-across-county-types">Physical Inactivity and Life Expectancy Across County Types</a></li>
   <li><a href="#physical-inactivity-and-life-expectancy-across-county-types-1" id="toc-physical-inactivity-and-life-expectancy-across-county-types-1" class="nav-link" data-scroll-target="#physical-inactivity-and-life-expectancy-across-county-types-1">Physical Inactivity and Life Expectancy Across County Types</a></li>
   </ul>
 </li>
@@ -473,12 +483,11 @@ cookieconsent.run({
 <li><p><strong>Life Expectancy</strong>: Estimated average life expectancy from birth for a county’s population.</p></li>
 <li><p><strong>Physical Inactivity</strong>: Estimated percentage of a county’s population who were physically inactive during the period of data collection.</p></li>
 <li><p><strong>Access to Exercise Opportunities</strong>: Estimated percentage of a county’s population with access to exercise opportunities during the period of data collection.</p></li>
-</ul>
-<p><br>
-## Exploring Distributions of Key Variables</p>
+</ul></section></section><section id="exploring-distributions-of-key-variables" class="level2"><h2 class="anchored" data-anchor-id="exploring-distributions-of-key-variables">Exploring Distributions of Key Variables</h2>
 <ul>
 <li>In the density plots below, we visualize the distribution of our two independent variables:</li>
-</ul></section><section id="physically-inactive-by-county" class="level3"><h3 class="anchored" data-anchor-id="physically-inactive-by-county">% Physically Inactive by County</h3>
+</ul>
+<section id="physically-inactive-by-county" class="level3"><h3 class="anchored" data-anchor-id="physically-inactive-by-county">% Physically Inactive by County</h3>
 <div class="cell">
 <div class="cell-output-display">
 <div>
@@ -530,11 +539,12 @@ cookieconsent.run({
 <pre><code>[1] 0.3699701</code></pre>
 </div>
 </div>
-<p>Correlation coefficients are a measure of the strength of a relationship between two variables, where ‘1’ indicates a perfectly positive correlation and ‘-1’ indicates a perfectly negative relationship. We use them here to compare the strengths of the two relationships we test here. Confirming the eye test, the negative correlation between physical inactivity and life expectancy (above) is stronger than the positive association between life expectancy and access to exercise opportunities. This makes sense: % physical inactive is a measure of people’s actual exercise habits, while access to exercise only measures <em>opportunities</em> to engage in physical activity. It does not account for whether those opportunities are taken advantage of.<br>
-## Going Deeper: Differentiating by County Type</p>
+<p>Correlation coefficients are a measure of the strength of a relationship between two variables, where ‘1’ indicates a perfectly positive correlation and ‘-1’ indicates a perfectly negative relationship. We use them here to compare the strengths of the two relationships we test here. Confirming the eye test, the negative correlation between physical inactivity and life expectancy (above) is stronger than the positive association between life expectancy and access to exercise opportunities. This makes sense: % physical inactive is a measure of people’s actual exercise habits, while access to exercise only measures <em>opportunities</em> to engage in physical activity. It does not account for whether those opportunities are taken advantage of.</p>
+</section></section><section id="going-deeper-differentiating-by-county-type" class="level2"><h2 class="anchored" data-anchor-id="going-deeper-differentiating-by-county-type">Going Deeper: Differentiating by County Type</h2>
 <ul>
 <li>To investigate further, we decided to tests whether the relationship holds across three different ‘classifications’ of county: Large Metro (Big cities and their suburbs, i.e.&nbsp;the 7-county Twin Cities Metro Area), Medium-to-small metro (counties containing mid-sized cities and urban areas, such as Duluth or Bemidji), and micropolitan/rural (such as most counties in sparsely-populated Western Minnesota). Since these labels carry significant implications for infrastructure, economic activity, and population size, separating them into distinct samples seemed an apt way to test the robustness of the relationship observed above.</li>
-</ul></section><section id="physical-inactivity-and-life-expectancy-across-county-types" class="level3"><h3 class="anchored" data-anchor-id="physical-inactivity-and-life-expectancy-across-county-types">Physical Inactivity and Life Expectancy Across County Types</h3>
+</ul>
+<section id="physical-inactivity-and-life-expectancy-across-county-types" class="level3"><h3 class="anchored" data-anchor-id="physical-inactivity-and-life-expectancy-across-county-types">Physical Inactivity and Life Expectancy Across County Types</h3>
 <div class="cell">
 <div class="cell-output-display">
 <div>
@@ -1109,7 +1119,7 @@ cookieconsent.run({
 <span id="cb3-64"><a href="#cb3-64"></a></span>
 <span id="cb3-65"><a href="#cb3-65"></a><span class="ss">- </span>**Access to Exercise Opportunities**: Estimated percentage of a county's population with access to exercise opportunities during the period of data collection.</span>
 <span id="cb3-66"><a href="#cb3-66"></a></span>
-<span id="cb3-67"><a href="#cb3-67"></a>\</span>
+<span id="cb3-67"><a href="#cb3-67"></a></span>
 <span id="cb3-68"><a href="#cb3-68"></a><span class="fu">## Exploring Distributions of Key Variables</span></span>
 <span id="cb3-69"><a href="#cb3-69"></a></span>
 <span id="cb3-70"><a href="#cb3-70"></a><span class="ss">- </span>In the density plots below, we visualize the distribution of our two independent variables: </span>
@@ -1176,7 +1186,7 @@ cookieconsent.run({
 <span id="cb3-131"><a href="#cb3-131"></a><span class="fu">cor</span>(chrd_dataset<span class="sc">$</span>Access.to.Exercise.Opportunities.....With.Access.to.Exercise.Opportunities, chrd_dataset<span class="sc">$</span>Life.Expectancy, <span class="at">use =</span> <span class="st">"complete.obs"</span>)</span>
 <span id="cb3-132"><a href="#cb3-132"></a><span class="in">```</span></span>
 <span id="cb3-133"><a href="#cb3-133"></a>Correlation coefficients are a measure of the strength of a relationship between two variables, where '1' indicates a perfectly positive correlation and '-1' indicates a perfectly negative relationship. We use them here to compare the strengths of the two relationships we test here. Confirming the eye test, the negative correlation between physical inactivity and life expectancy (above) is stronger than the positive association between life expectancy and access to exercise opportunities. This makes sense: % physical inactive is a measure of people's actual exercise habits, while access to exercise only measures *opportunities* to engage in physical activity. It does not account for whether those opportunities are taken advantage of.</span>
-<span id="cb3-134"><a href="#cb3-134"></a>\</span>
+<span id="cb3-134"><a href="#cb3-134"></a></span>
 <span id="cb3-135"><a href="#cb3-135"></a><span class="fu">## Going Deeper: Differentiating by County Type</span></span>
 <span id="cb3-136"><a href="#cb3-136"></a></span>
 <span id="cb3-137"><a href="#cb3-137"></a><span class="ss">- </span>To investigate further, we decided to tests whether the relationship holds across three different 'classifications' of county: Large Metro (Big cities and their suburbs, i.e. the 7-county Twin Cities Metro Area), Medium-to-small metro (counties containing mid-sized cities and urban areas, such as Duluth or Bemidji), and micropolitan/rural (such as most counties in sparsely-populated Western Minnesota). Since these labels carry significant implications for infrastructure, economic activity, and population size, separating them into distinct samples seemed an apt way to test the robustness of the relationship observed above.</span>
