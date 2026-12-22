@@ -1,5 +1,234 @@
 ---
-title: "Member 2 First Name & Last Name Initial"
+title: "Connor-eda"
+format: html
 ---
 
-Your exploratory data analysis of the team datasets go here.
+
+This EDA explores one broad question:
+
+**What county-level factors are related to how long people live (life expectancy)?**
+
+
+
+```{r}
+library(tidyverse)
+
+select_df <- read_csv("chrd_2025_select_measures.csv",
+                      col_types = cols(FIPS = col_character()))
+additional_df <- read_csv("chrd_2025_additional_measures.csv",
+                          col_types = cols(FIPS = col_character()))
+
+dim(select_df)
+dim(additional_df)
+
+select_df |> select(FIPS, State, County) |> head()
+
+select_df |> filter(is.na(County)) |> nrow()
+```
+
+Each file has about 3,200 rows and a very large number of columns (226 in the select file, 396 in the additional file), so we'll need to choose which variables to focus on. Both files also include 51 state-level rows (the states and DC, with no county name) that need to be removed before looking at counties. Life expectancy is in the additional measures file, while most of the potential predictors (poverty, smoking, education, and so on) are in the select file, so the two files have to be joined.
+
+## Prepare the data
+
+Keep counties only, join the two files, and keep a smaller set of variables with short names. This should leave about 3,159 counties.
+
+```{r}
+chr <- select_df |>
+  filter(!is.na(County)) |>
+  inner_join(
+    additional_df |> filter(!is.na(County)),
+    by = c("FIPS", "State", "County")
+  )
+
+eda <- chr |>
+  transmute(
+    FIPS, State, County,
+    life_exp     = `Life Expectancy`,
+    life_exp_lo  = `Life Expectancy - 95% CI - Low`,
+    life_exp_hi  = `Life Expectancy - 95% CI - High`,
+    child_pov    = `Children in Poverty - % Children in Poverty`,
+    income       = `Median Household Income`,
+    smoking      = `Adult Smoking - % Adults Reporting Currently Smoking`,
+    obesity      = `Adult Obesity - % Adults with Obesity`,
+    inactivity   = `Physical Inactivity - % Physically Inactive`,
+    some_college = `Some College - % Some College`,
+    uninsured    = `Uninsured - % Uninsured`,
+    unemployed   = `Unemployment - % Unemployed`,
+    broadband    = `Broadband Access - % Households with Broadband Access`,
+    rural        = `% Rural`,
+    population   = Population
+  )
+
+dim(eda)
+summary(eda |> select(-FIPS, -State, -County))
+```
+
+## Life expectancy and data quality
+
+First, the distribution of life expectancy on its own.
+
+```{r}
+ggplot(eda, aes(x = life_exp)) +
+  geom_histogram(binwidth = 1, color = "white", na.rm = TRUE) +
+  labs(x = "Life expectancy (years)", y = "Number of counties")
+```
+
+Next, which variables have missing values, and which counties are they?
+
+```{r}
+eda |>
+  summarize(across(everything(), ~ sum(is.na(.x)))) |>
+  pivot_longer(everything(), names_to = "variable", values_to = "n_missing") |>
+  arrange(desc(n_missing))
+
+# Counties with no data on most measures
+eda |> filter(is.na(income)) |> select(State, County, life_exp, population)
+```
+
+Some life expectancy values look extreme (a few counties above 90 years), so look at the highest and lowest values along with their confidence intervals.
+
+```{r}
+eda |>
+  filter(!is.na(life_exp)) |>
+  arrange(desc(life_exp)) |>
+  select(State, County, life_exp, life_exp_lo, life_exp_hi, population) |>
+  head(6)
+
+eda |>
+  filter(!is.na(life_exp)) |>
+  arrange(life_exp) |>
+  select(State, County, life_exp, life_exp_lo, life_exp_hi, population) |>
+  head(6)
+
+# How wide are the confidence intervals?
+eda |>
+  mutate(ci_width = life_exp_hi - life_exp_lo) |>
+  summarize(median_width = median(ci_width, na.rm = TRUE),
+            max_width = max(ci_width, na.rm = TRUE))
+```
+
+The extremes are mostly small or unusual counties, and some estimates are very uncertain. For example, Oliver County, ND has an estimated life expectancy of about 92 with a confidence interval running from about 76 to 109, which is too wide to be meaningful. Pitkin County, CO and Mono County, CA (both about 94) are real and exceptionally high, and the lowest values are in South Dakota counties with large Native American populations (Buffalo, Dewey, and Oglala Lakota, at about 54 to 57). These aren't errors, so they stay in the analysis, but small-county estimates are noisy and worth keeping in mind when interpreting outliers.
+
+For the rest of the analysis, drop counties that are missing life expectancy or the key predictors. That's about 90 counties, mostly small ones, plus Connecticut and a few Alaska areas whose data don't match current county definitions.
+
+```{r}
+eda_clean <- eda |>
+  drop_na(life_exp, child_pov, income, smoking, some_college, rural)
+
+nrow(eda_clean)
+```
+
+## Life expectancy by state
+
+Which states have the lowest and highest typical county life expectancy?
+
+```{r}
+eda_clean |>
+  mutate(State = fct_reorder(State, life_exp, .fun = median)) |>
+  ggplot(aes(x = State, y = life_exp)) +
+  geom_boxplot(outlier.size = 0.7) +
+  coord_flip() +
+  labs(x = NULL, y = "Life expectancy (years)")
+
+eda_clean |>
+  group_by(State) |>
+  summarize(median_life_exp = median(life_exp), n_counties = n()) |>
+  arrange(median_life_exp) |>
+  slice(c(1:5, (n() - 4):n()))
+```
+
+There's a large geographic gap. Median county life expectancy is lowest in southern states such as Mississippi (about 71), Tennessee and Louisiana (about 72), and highest in Hawaii (about 82), Rhode Island, and Massachusetts (about 80). There's also a lot of variation within states (long boxes and whiskers), so state alone doesn't explain life expectancy.
+
+States with only a few counties have medians based on very little data, so those medians are less stable. A quick check:
+
+```{r}
+eda_clean |>
+  count(State) |>
+  arrange(n) |>
+  head(8)
+```
+
+Delaware has only 3 counties and Rhode Island has 5, so one county can move their median a lot. Texas has about 250, so its median is much steadier.
+
+This comparison shows *where* life expectancy is high or low, not *why*. It also counts every county equally regardless of population. The next sections look at which county characteristics go along with life expectancy.
+
+## Relationships with life expectancy
+
+Correlation between life expectancy and each potential predictor:
+
+```{r}
+cors <- eda_clean |>
+  select(life_exp, child_pov, income, smoking, obesity, inactivity,
+         some_college, uninsured, unemployed, broadband, rural) |>
+  cor(use = "pairwise.complete.obs")
+
+cors[, "life_exp"] |>
+  enframe("variable", "correlation") |>
+  filter(variable != "life_exp") |>
+  arrange(correlation)
+```
+
+Scatterplots against the strongest predictors:
+
+```{r}
+eda_clean |>
+  select(life_exp, child_pov, income, smoking, some_college) |>
+  pivot_longer(-life_exp, names_to = "predictor", values_to = "value") |>
+  ggplot(aes(x = value, y = life_exp)) +
+  geom_point(alpha = 0.2, size = 0.8) +
+  geom_smooth(method = "lm", color = "firebrick") +
+  facet_wrap(~ predictor, scales = "free_x") +
+  labs(x = NULL, y = "Life expectancy (years)")
+```
+
+Income is highly skewed, so a log scale is more useful:
+
+```{r}
+ggplot(eda_clean, aes(x = income, y = life_exp)) +
+  geom_point(alpha = 0.3) +
+  geom_smooth(color = "firebrick") +
+  scale_x_log10(labels = scales::dollar) +
+  labs(x = "Median household income (log scale)", y = "Life expectancy (years)")
+```
+
+Life expectancy is most strongly related to child poverty (correlation of about -0.73), smoking and physical inactivity (about -0.70 each), and median household income (about +0.70, or about +0.73 on a log scale). Education (some college) and broadband access are positively related, while the rural share, uninsured rate, and unemployment are more weakly related (about -0.2 to -0.3). Poverty, income, smoking, and education are all related to each other, so they aren't independent explanations.
+
+## Is it income or is it rural vs. urban?
+
+Rural counties tend to have lower life expectancy, but they also tend to have lower incomes. To separate the two, compare life expectancy across income groups within urban, mixed, and rural counties.
+
+```{r}
+eda_clean |>
+  mutate(
+    income_group = cut_number(income, 4, labels = c("Lowest", "Low-mid", "High-mid", "Highest")),
+    rural_group = cut(rural, c(-Inf, 25, 75, Inf),
+                      labels = c("Mostly urban", "Mixed", "Mostly rural"))
+  ) |>
+  group_by(income_group, rural_group) |>
+  summarize(mean_life_exp = mean(life_exp), n = n(), .groups = "drop") |>
+  ggplot(aes(x = income_group, y = mean_life_exp, fill = rural_group)) +
+  geom_col(position = "dodge") +
+  coord_cartesian(ylim = c(65, 80)) +
+  labs(x = "County income quartile", y = "Mean life expectancy (years)", fill = NULL)
+```
+
+Mean life expectancy rises steadily from about 71.6 years in the lowest-income quarter of counties to about 78.4 in the highest-income quarter. Within each income quarter, urban, mixed, and rural counties are very similar (usually within about a year), so the rural/urban gap is mostly about income, not about being rural itself.
+
+## Putting variables together
+
+A simple multiple regression shows how the predictors relate to life expectancy at the same time.
+
+```{r}
+model <- lm(life_exp ~ child_pov + smoking + some_college + log(income) + rural,
+            data = eda_clean)
+summary(model)
+```
+
+Together, these five measures explain about 65% of the variation in life expectancy between counties (R-squared of about 0.65). Smoking and child poverty are associated with lower life expectancy, and income with higher life expectancy, even after accounting for the other variables. This is a descriptive model, not proof of cause and effect, since counties differ in many ways we haven't measured.
+
+## Takeaways and next steps
+
+- Life expectancy varies by more than 10 years across counties, and by far more at the extremes.
+- It is strongly related to poverty, income, smoking, inactivity, and education, and the rural/urban gap largely disappears once income is accounted for.
+- Small counties have noisy estimates, and counties with missing data (such as Connecticut) are left out.
+- Still to explore: what drives these differences, how the patterns differ by race and ethnicity (the datasets include breakdowns we haven't used yet), and how things have changed over time.
